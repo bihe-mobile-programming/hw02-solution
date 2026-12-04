@@ -650,6 +650,7 @@ Widget chatItem({
                     Text(
                       '$lastMessageSender: ',
                       style: TextStyle(
+                        color: Color(0xFF168BDB),
                         fontSize: 15,
                         height: 1.2,
                         fontWeight: FontWeight(400),
