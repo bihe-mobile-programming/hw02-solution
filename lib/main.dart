@@ -40,36 +40,37 @@ class _HomePageState extends State<HomePage> {
     return Center(
       child: SizedBox(
         width: 412,
-        child: SafeArea(
-          child: Scaffold(
-            primary: false,
-            backgroundColor: Color(0xFFFFFFFF),
-            appBar: widget.useFlutterWidgets ? chatAppBar(widget.title) : null,
-            body: Stack(
-              children: [
-                Column(
-                  children: [
-                    if (!widget.useFlutterWidgets)
-                      chatAppBarRow(context, widget.title),
-                    Expanded(child: chatBody(widget.useFlutterWidgets)),
-                  ],
+        child: Scaffold(
+          primary: false,
+          backgroundColor: Color(0xFFFFFFFF),
+          appBar: widget.useFlutterWidgets ? chatAppBar(widget.title) : null,
+          body: Stack(
+            children: [
+              Column(
+                children: [
+                  if (!widget.useFlutterWidgets)
+                    Padding(
+                      padding: EdgeInsets.only(top: 52),
+                      child: chatAppBarRow(context, widget.title),
+                    ),
+                  Expanded(child: chatBody(widget.useFlutterWidgets)),
+                ],
+              ),
+              if (!widget.useFlutterWidgets)
+                Positioned(
+                  right: 20,
+                  bottom: 102,
+                  child: newChatButton(false),
                 ),
-                if (!widget.useFlutterWidgets)
-                  Positioned(
-                    right: 20,
-                    bottom: 102,
-                    child: newChatButton(false),
-                  ),
-              ],
-            ),
-            floatingActionButton: widget.useFlutterWidgets
-                ? Padding(
-                    // Scaffold already leaves 16 pixels at the right and bottom.
-                    padding: EdgeInsets.only(right: 4, bottom: 86),
-                    child: newChatButton(true),
-                  )
-                : null,
+            ],
           ),
+          floatingActionButton: widget.useFlutterWidgets
+              ? Padding(
+                  // Scaffold already leaves 16 pixels at the right and bottom.
+                  padding: EdgeInsets.only(right: 4, bottom: 86),
+                  child: newChatButton(true),
+                )
+              : null,
         ),
       ),
     );
@@ -77,51 +78,57 @@ class _HomePageState extends State<HomePage> {
 }
 
 PreferredSizeWidget? chatAppBar(String title) {
-  return AppBar(
-    primary: false,
-    toolbarHeight: 64,
-    centerTitle: false,
-    titleSpacing: 24,
-    // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
-    actionsPadding: EdgeInsets.only(left: 5),
-    backgroundColor: Color(0xFFFFFFFF),
-    leadingWidth: 94,
-    leading: storyAvatars(),
-    title: SizedBox(
-      width: double.infinity,
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight(400),
-          color: Color(0xFF168BDB),
+  return PreferredSize(
+    preferredSize: Size.fromHeight(52 + 64),
+    child: Padding(
+      padding: EdgeInsets.only(top: 52),
+      child: AppBar(
+        primary: false,
+        toolbarHeight: 64,
+        centerTitle: false,
+        titleSpacing: 24,
+        // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
+        actionsPadding: EdgeInsets.only(left: 5),
+        backgroundColor: Color(0xFFFFFFFF),
+        leadingWidth: 94,
+        leading: storyAvatars(),
+        title: SizedBox(
+          width: double.infinity,
+          child: Text(
+            title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight(400),
+              color: Color(0xFF168BDB),
+            ),
+          ),
         ),
+        actions: [
+          SizedBox(
+            width: 48,
+            height: 48,
+            child: IconButton(
+              padding: EdgeInsets.all(14),
+              onPressed: () {},
+              icon: Image.asset('assets/images/search.png'),
+              iconSize: 20,
+            ),
+          ),
+          SizedBox(
+            width: 48,
+            height: 48,
+            child: IconButton(
+              padding: EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+              onPressed: () {},
+              icon: Image.asset('assets/images/more.png'),
+              iconSize: 20,
+            ),
+          ),
+        ],
       ),
     ),
-    actions: [
-      SizedBox(
-        width: 48,
-        height: 48,
-        child: IconButton(
-          padding: EdgeInsets.all(14),
-          onPressed: () {},
-          icon: Image.asset('assets/images/search.png'),
-          iconSize: 20,
-        ),
-      ),
-      SizedBox(
-        width: 48,
-        height: 48,
-        child: IconButton(
-          padding: EdgeInsets.symmetric(horizontal: 22, vertical: 15),
-          onPressed: () {},
-          icon: Image.asset('assets/images/more.png'),
-          iconSize: 20,
-        ),
-      ),
-    ],
   );
 }
 

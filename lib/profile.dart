@@ -16,26 +16,24 @@ class Profile extends StatelessWidget {
     return Center(
       child: SizedBox(
         width: 412,
-        child: SafeArea(
-          child: Scaffold(
-            primary: false,
-            backgroundColor: Color(0xFFF0F0F0),
-            // The profile background continues behind the transparent AppBar.
-            extendBodyBehindAppBar: useFlutterWidgets,
-            appBar: useFlutterWidgets ? profileAppBar() : null,
-            body: Column(
-              children: [
-                Expanded(
-                  child: Column(
-                    children: [
-                      profileHeader(useFlutterWidgets),
-                      profileDetails(),
-                    ],
-                  ),
+        child: Scaffold(
+          primary: false,
+          backgroundColor: Color(0xFFF0F0F0),
+          // The profile background continues behind the transparent AppBar.
+          extendBodyBehindAppBar: useFlutterWidgets,
+          appBar: useFlutterWidgets ? profileAppBar() : null,
+          body: Column(
+            children: [
+              Expanded(
+                child: Column(
+                  children: [
+                    profileHeader(useFlutterWidgets),
+                    profileDetails(),
+                  ],
                 ),
-                buildBottomNavBar(),
-              ],
-            ),
+              ),
+              buildBottomNavBar(),
+            ],
           ),
         ),
       ),
@@ -45,18 +43,18 @@ class Profile extends StatelessWidget {
 
 PreferredSizeWidget profileAppBar() {
   return PreferredSize(
-    preferredSize: Size.fromHeight(86),
+    preferredSize: Size.fromHeight(65 + 38),
     child: Padding(
-      padding: EdgeInsets.only(top: 22),
+      padding: EdgeInsets.only(top: 65),
       child: AppBar(
         primary: false,
-        toolbarHeight: 64,
+        toolbarHeight: 38,
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
-        leadingWidth: 54,
+        leadingWidth: 44,
         leading: Padding(
           padding: EdgeInsets.only(left: 6),
           child: profileIcon('assets/images/scan.png', true),
@@ -71,10 +69,10 @@ PreferredSizeWidget profileAppBar() {
 Widget profileIcon(String iconPath, bool useFlutterWidgets) {
   if (useFlutterWidgets) {
     return SizedBox(
-      width: 48,
-      height: 48,
+      width: 38,
+      height: 38,
       child: IconButton(
-        padding: EdgeInsets.all(14),
+        padding: EdgeInsets.all(9),
         onPressed: () {
           // Add the scan or menu action here.
         },
@@ -83,16 +81,16 @@ Widget profileIcon(String iconPath, bool useFlutterWidgets) {
     );
   }
   return Container(
-    width: 48,
-    height: 48,
-    padding: EdgeInsets.all(14),
+    width: 38,
+    height: 38,
+    padding: EdgeInsets.all(9),
     child: Center(child: Image.asset(iconPath)),
   );
 }
 
 Widget profileAppBarRow() {
   return SizedBox(
-    height: 64,
+    height: 38,
     child: Padding(
       padding: EdgeInsets.symmetric(horizontal: 6),
       child: Row(
@@ -115,16 +113,27 @@ Widget profileHeader(bool useFlutterWidgets) {
           width: 412,
           height: 333,
           color: Color(0xFF4890BF),
+        ),
+        Positioned(
+          top: -5,
+          left: 0,
+          right: 0,
+          height: 333,
           child: Image.asset('assets/images/profile_background.png'),
         ),
         Column(
           children: [
-            SizedBox(height: 22),
-            // Reserve the same space when Scaffold draws the real AppBar.
-            if (useFlutterWidgets) SizedBox(height: 64) else profileAppBarRow(),
+            SizedBox(height: 86),
             profileSummary(),
           ],
         ),
+        if (!useFlutterWidgets)
+          Positioned(
+            top: 65,
+            left: 0,
+            right: 0,
+            child: profileAppBarRow(),
+          ),
         Positioned(
           left: 14,
           right: 14,
