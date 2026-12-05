@@ -40,12 +40,12 @@ class _HomePageState extends State<HomePage> {
     return Center(
       child: SizedBox(
         width: 412,
-        child: Scaffold(
-          backgroundColor: Color(0xFFFFFFFF),
-          appBar: widget.useFlutterWidgets ? chatAppBar(widget.title) : null,
-          body: SafeArea(
-            top: !widget.useFlutterWidgets,
-            child: Stack(
+        child: SafeArea(
+          child: Scaffold(
+            primary: false,
+            backgroundColor: Color(0xFFFFFFFF),
+            appBar: widget.useFlutterWidgets ? chatAppBar(widget.title) : null,
+            body: Stack(
               children: [
                 Column(
                   children: [
@@ -62,14 +62,14 @@ class _HomePageState extends State<HomePage> {
                   ),
               ],
             ),
+            floatingActionButton: widget.useFlutterWidgets
+                ? Padding(
+                    // Scaffold already leaves 16 pixels at the right and bottom.
+                    padding: EdgeInsets.only(right: 4, bottom: 86),
+                    child: newChatButton(true),
+                  )
+                : null,
           ),
-          floatingActionButton: widget.useFlutterWidgets
-              ? Padding(
-                  // Scaffold already leaves 16 pixels at the right and bottom.
-                  padding: EdgeInsets.only(right: 4, bottom: 86),
-                  child: newChatButton(true),
-                )
-              : null,
         ),
       ),
     );
@@ -78,6 +78,7 @@ class _HomePageState extends State<HomePage> {
 
 PreferredSizeWidget? chatAppBar(String title) {
   return AppBar(
+    primary: false,
     toolbarHeight: 64,
     centerTitle: false,
     titleSpacing: 24,
@@ -307,7 +308,7 @@ Widget chatBody(bool useFlutterWidgets) {
       children: [
         buildTabBar(useFlutterWidgets),
         Expanded(
-          child: SingleChildScrollView(child: chatList(useFlutterWidgets)),
+          child: chatList(useFlutterWidgets),
         ),
         buildBottomNavBar(),
       ],

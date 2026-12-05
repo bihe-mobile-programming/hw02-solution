@@ -26,13 +26,11 @@ class Profile extends StatelessWidget {
             body: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        profileHeader(useFlutterWidgets),
-                        profileDetails(),
-                      ],
-                    ),
+                  child: Column(
+                    children: [
+                      profileHeader(useFlutterWidgets),
+                      profileDetails(),
+                    ],
                   ),
                 ),
                 buildBottomNavBar(),
