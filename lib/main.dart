@@ -770,7 +770,10 @@ Widget chatItem({
                     style: TextStyle(
                       fontSize: 11,
                       height: 1.4,
-                      color: Color(0xFF82868A),
+                      // In the design the time is blue next to the read ticks.
+                      color: hasSeenTick
+                          ? Color(0xFF168BDB)
+                          : Color(0xFF82868A),
                     ),
                   ),
                 ],
