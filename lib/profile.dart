@@ -2,7 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 void main() {
-  runApp(const MaterialApp(home: Profile()));
+  runApp(
+    const MaterialApp(
+      // Hide the red DEBUG banner so the screen matches the Figma frame.
+      debugShowCheckedModeBanner: false,
+      home: Profile(),
+    ),
+  );
 }
 
 class Profile extends StatelessWidget {

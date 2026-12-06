@@ -12,6 +12,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // Hide the red DEBUG banner so the screen matches the Figma frame.
+      debugShowCheckedModeBanner: false,
       title: 'Telegram Clone',
       home: HomePage(title: 'Telegram'),
     );
@@ -413,26 +415,26 @@ Widget buildTabBarItem({
                 width: 4,
               ),
               if (hasMessageCount)
+                // A minimum width instead of a fixed width: one digit still
+                // makes a circle, and "12" or "99+" makes a wider pill.
                 Container(
-                  width: 16,
                   height: 16,
-                  padding: EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                  constraints: BoxConstraints(minWidth: 16),
+                  alignment: .center,
+                  padding: EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
-                    shape: .circle,
+                    borderRadius: BorderRadius.circular(8),
                     color: isMuted ? Color(0xFF82868A) : Color(0xFF168BDB),
                   ),
-                  child: hasMessageCount
-                      ? Text(
-                          '$messageCount',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight(400),
-                            color: Colors.white,
-                            height: 1.2,
-                          ),
-                          textAlign: .center,
-                        )
-                      : null,
+                  child: Text(
+                    '$messageCount',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight(400),
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -808,12 +810,15 @@ Widget chatItem({
                     ),
                   ),
                 if (hasMessageCount)
+                  // Same idea as the tab bar badge: a circle for one digit,
+                  // a pill for more.
                   Container(
-                    width: 20,
                     height: 20,
-                    padding: EdgeInsets.symmetric(vertical: 2.5, horizontal: 6),
+                    constraints: BoxConstraints(minWidth: 20),
+                    alignment: .center,
+                    padding: EdgeInsets.symmetric(horizontal: 6),
                     decoration: BoxDecoration(
-                      shape: .circle,
+                      borderRadius: BorderRadius.circular(10),
                       color: Color(0xFF168BDB),
                     ),
                     child: Text(
