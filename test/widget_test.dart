@@ -1,30 +1,62 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:telegram_clone/main.dart';
+import 'package:telegram_clone/profile.dart';
+
+// By default, tests draw text with a placeholder font whose letters are wider
+// than Roboto, so text that fits on a phone would overflow here. Load the
+// Roboto font that comes with the Flutter SDK instead.
+Future<void> loadRoboto() async {
+  String fonts =
+      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts';
+  FontLoader loader = FontLoader('Roboto');
+  for (String file in [
+    'Roboto-Regular.ttf',
+    'Roboto-Medium.ttf',
+    'Roboto-Bold.ttf',
+  ]) {
+    loader.addFont(
+      File(
+        '$fonts/$file',
+      ).readAsBytes().then((bytes) => ByteData.sublistView(bytes)),
+    );
+  }
+  await loader.load();
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  setUpAll(loadRoboto);
+
+  // Test at the size of the Figma frame: 412 x 917 logical pixels.
+  // A layout problem, such as a Row that overflows, fails the test.
+  void useFigmaSize(WidgetTester tester) {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(412, 917);
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('Chat list shows every chat', (WidgetTester tester) async {
+    useFigmaSize(tester);
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Telegram'), findsOneWidget);
+    for (Chat chat in chats) {
+      expect(find.text(chat.name), findsOneWidget);
+    }
+    expect(find.text('Open'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('Profile shows the user details', (WidgetTester tester) async {
+    useFigmaSize(tester);
+    await tester.pumpWidget(const MaterialApp(home: Profile()));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Diniosaur'), findsOneWidget);
+    expect(find.text('+888 888 888'), findsOneWidget);
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.text('Birthday'), findsOneWidget);
   });
 }

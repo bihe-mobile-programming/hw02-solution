@@ -12,6 +12,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // Hide the red DEBUG banner so the screen matches the Figma frame.
+      debugShowCheckedModeBanner: false,
       title: 'Telegram Clone',
       home: HomePage(title: 'Telegram'),
     );
@@ -413,26 +415,26 @@ Widget buildTabBarItem({
                 width: 4,
               ),
               if (hasMessageCount)
+                // A minimum width instead of a fixed width: one digit still
+                // makes a circle, and "12" or "99+" makes a wider pill.
                 Container(
-                  width: 16,
                   height: 16,
-                  padding: EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                  constraints: BoxConstraints(minWidth: 16),
+                  alignment: .center,
+                  padding: EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
-                    shape: .circle,
+                    borderRadius: BorderRadius.circular(8),
                     color: isMuted ? Color(0xFF82868A) : Color(0xFF168BDB),
                   ),
-                  child: hasMessageCount
-                      ? Text(
-                          '$messageCount',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight(400),
-                            color: Colors.white,
-                            height: 1.2,
-                          ),
-                          textAlign: .center,
-                        )
-                      : null,
+                  child: Text(
+                    '$messageCount',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight(400),
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                  ),
                 ),
             ],
           ),
@@ -469,149 +471,130 @@ Widget buildCircle(
   );
 }
 
+// The data for one row of the chat list.
+// An optional value that is null means "the row does not show it". This
+// replaces pairs such as hasEmoji + emoji, which could disagree.
+class Chat {
+  const Chat({
+    required this.type,
+    required this.name,
+    required this.avatar,
+    required this.lastMessage,
+    required this.lastMessageTime,
+    this.lastMessageSender,
+    this.filePreviewPath,
+    this.emoji,
+    this.messageCount,
+    this.isMuted = false,
+    this.isPinned = false,
+    this.isOnline = false,
+    this.hasStory = false,
+    this.hasSeenTick = false,
+  });
+
+  final ChatItemType type;
+  final String name;
+  final Widget avatar;
+  final String lastMessage;
+  final String lastMessageTime;
+  final String? lastMessageSender;
+  final String? filePreviewPath;
+  final String? emoji;
+  final int? messageCount;
+  final bool isMuted;
+  final bool isPinned;
+  final bool isOnline;
+  final bool hasStory;
+  final bool hasSeenTick;
+}
+
+final List<Chat> chats = [
+  Chat(
+    type: .saved,
+    name: 'Saved Messages',
+    lastMessageTime: 'Fri',
+    lastMessage: 'IMG_420.png',
+    filePreviewPath: 'assets/images/file_preview.jpg',
+    isMuted: true,
+    isPinned: true,
+    avatar: ClipOval(
+      child: Image.asset('assets/images/Saved.png', fit: BoxFit.cover),
+    ),
+  ),
+  Chat(
+    type: .privateChat,
+    name: 'Cat',
+    lastMessageTime: '9:41',
+    lastMessage: 'Table for four, 2 PM be there',
+    isPinned: true,
+    messageCount: 1,
+    emoji: 'assets/images/premium_status.png',
+    avatar: ClipOval(
+      child: Image.asset('assets/images/Cat.png', fit: BoxFit.cover),
+    ),
+    isOnline: true,
+    hasStory: true,
+  ),
+  Chat(
+    type: .group,
+    name: 'Digital Nomads',
+    lastMessageTime: '9:22',
+    lastMessage: 'We just reached 2,500 members!',
+    lastMessageSender: 'Pepe',
+    isMuted: true,
+    avatar: CircleAvatar(
+      radius: 26,
+      backgroundColor: Color(0xFF29B535),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Image.asset('assets/images/Trex.png'),
+      ),
+    ),
+  ),
+  Chat(
+    type: .privateChat,
+    name: 'Penguin',
+    lastMessageTime: '8:28',
+    lastMessage: 'Check these out!',
+    messageCount: 1,
+    avatar: ClipOval(
+      child: Image.asset('assets/images/Penguin.png', fit: BoxFit.cover),
+    ),
+  ),
+  Chat(
+    type: .bot,
+    name: 'Wallet',
+    lastMessageTime: '8:12',
+    lastMessage: 'This is text message asdsdfsd',
+    messageCount: 1,
+    emoji: 'assets/images/blue_check.png',
+    avatar: ClipOval(
+      child: Image.asset('assets/images/Bot.png', fit: BoxFit.cover),
+    ),
+    hasSeenTick: true,
+  ),
+];
+
 Widget chatList(bool useFlutterWidgets) {
   return Column(
     children: [
-      chatItem(
-        useFlutterWidgets: useFlutterWidgets,
-        type: .saved,
-        name: 'Saved Messages',
-        lastMessageTime: 'Fri',
-        lastMessage: 'IMG_420.png',
-        lastMessageSender: '',
-        isLastMessageFile: true,
-        filePreviewPath: 'assets/images/file_preview.jpg',
-        isMuted: true,
-        isPinned: true,
-        hasUnreadMessage: false,
-        hasEmoji: false,
-        child: ClipOval(
-          child: Image.asset('assets/images/Saved.png', fit: BoxFit.cover),
-        ),
-        isOnline: false,
-        hasStory: false,
-        hasSeenTick: false,
-      ),
-      chatItem(
-        useFlutterWidgets: useFlutterWidgets,
-        type: .privateChat,
-        name: 'Cat',
-        lastMessageTime: '9:41',
-        lastMessage: 'Table for four, 2 PM be there',
-        lastMessageSender: '',
-        isLastMessageFile: false,
-        isMuted: false,
-        isPinned: true,
-        hasUnreadMessage: true,
-        messageCount: 1,
-        hasEmoji: true,
-        emoji: 'assets/images/premium_status.png',
-        child: ClipOval(
-          child: Image.asset('assets/images/Cat.png', fit: BoxFit.cover),
-        ),
-        isOnline: true,
-        hasStory: true,
-        hasSeenTick: false,
-      ),
-      chatItem(
-        useFlutterWidgets: useFlutterWidgets,
-        type: .group,
-        name: 'Digital Nomads',
-        lastMessageTime: '9:22',
-        lastMessage: 'We just reached 2,500 members!',
-        lastMessageSender: 'Pepe',
-        isLastMessageFile: false,
-        isMuted: true,
-        isPinned: false,
-        hasUnreadMessage: false,
-        hasEmoji: false,
-        child: CircleAvatar(
-          radius: 26,
-          backgroundColor: Color(0xFF29B535),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Image.asset('assets/images/Trex.png'),
-          ),
-        ),
-        isOnline: false,
-        hasStory: false,
-        hasSeenTick: false,
-      ),
-      chatItem(
-        useFlutterWidgets: useFlutterWidgets,
-        type: .privateChat,
-        name: 'Penguin',
-        lastMessageTime: '8:28',
-        lastMessage: 'Check these out!',
-        lastMessageSender: '',
-        isLastMessageFile: false,
-        isMuted: false,
-        isPinned: false,
-        hasUnreadMessage: true,
-        messageCount: 1,
-        hasEmoji: false,
-        child: ClipOval(
-          child: Image.asset('assets/images/Penguin.png', fit: BoxFit.cover),
-        ),
-        isOnline: false,
-        hasStory: false,
-        hasSeenTick: false,
-      ),
-      chatItem(
-        useFlutterWidgets: useFlutterWidgets,
-        type: .bot,
-        name: 'Wallet',
-        lastMessageTime: '8:12',
-        lastMessage: 'This is text message asdsdfsd',
-        lastMessageSender: '',
-        isLastMessageFile: false,
-        isMuted: false,
-        isPinned: false,
-        hasUnreadMessage: true,
-        messageCount: 1,
-        hasEmoji: true,
-        emoji: 'assets/images/blue_check.png',
-        child: ClipOval(
-          child: Image.asset('assets/images/Bot.png', fit: BoxFit.cover),
-        ),
-        isOnline: false,
-        hasStory: false,
-        hasSeenTick: true,
-      ),
+      // One row for each chat in the list above.
+      for (Chat chat in chats) chatItem(chat, useFlutterWidgets),
     ],
   );
 }
 
-Widget chatItem({
-  required bool useFlutterWidgets,
-  required ChatItemType type,
-  required String name,
-  required String lastMessageTime,
-  required String lastMessage,
-  required String lastMessageSender,
-  required bool isLastMessageFile,
-  required bool isMuted,
-  required bool isPinned,
-  required bool hasUnreadMessage,
-  required bool hasEmoji,
-  required Widget child,
-  required bool isOnline,
-  required bool hasStory,
-  required bool hasSeenTick,
-  int? messageCount,
-  String? emoji,
-  String? filePreviewPath,
-}) {
-  bool hasMessageCount = messageCount != null;
+Widget chatItem(Chat chat, bool useFlutterWidgets) {
+  bool hasMessageCount = chat.messageCount != null;
 
   return Container(
     padding: EdgeInsets.symmetric(vertical: 10),
     child: Row(
       children: [
         chatItemAvatar(
-          isOnline: isOnline,
-          hasStory: hasStory,
-          child: child,
+          isOnline: chat.isOnline,
+          hasStory: chat.hasStory,
+          child: chat.avatar,
         ),
         SizedBox(
           width: 12,
@@ -621,15 +604,21 @@ Widget chatItem({
             children: [
               Row(
                 children: [
-                  Text(
-                    name,
-                    style: TextStyle(
-                      fontSize: 15,
-                      height: 1.2,
-                      fontWeight: FontWeight(500),
+                  // Flexible lets a long name shrink and end with "..."
+                  // instead of pushing the icons off the row.
+                  Flexible(
+                    child: Text(
+                      chat.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 1.2,
+                        fontWeight: FontWeight(500),
+                      ),
                     ),
                   ),
-                  if (type != ChatItemType.saved && isMuted)
+                  if (chat.type != ChatItemType.saved && chat.isMuted)
                     Padding(
                       padding: const EdgeInsets.only(left: 6.0),
                       child: SizedBox(
@@ -638,13 +627,13 @@ Widget chatItem({
                         child: Image.asset('assets/images/muted.png'),
                       ),
                     ),
-                  if (type != ChatItemType.saved && hasEmoji && emoji != null)
+                  if (chat.type != ChatItemType.saved && chat.emoji != null)
                     Padding(
                       padding: EdgeInsetsGeometry.only(left: 4),
                       child: SizedBox(
                         width: 12,
                         height: 12,
-                        child: Image.asset(emoji),
+                        child: Image.asset(chat.emoji!),
                       ),
                     ),
                 ],
@@ -654,9 +643,10 @@ Widget chatItem({
               ),
               Row(
                 children: [
-                  if (type == ChatItemType.group)
+                  if (chat.type == ChatItemType.group &&
+                      chat.lastMessageSender != null)
                     Text(
-                      '$lastMessageSender: ',
+                      '${chat.lastMessageSender}: ',
                       style: TextStyle(
                         color: Color(0xFF168BDB),
                         fontSize: 15,
@@ -664,7 +654,7 @@ Widget chatItem({
                         fontWeight: FontWeight(400),
                       ),
                     ),
-                  if (isLastMessageFile && filePreviewPath != null)
+                  if (chat.filePreviewPath != null)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: Container(
@@ -674,19 +664,20 @@ Widget chatItem({
                         clipBehavior: Clip.antiAlias,
                         width: 18,
                         height: 18,
-                        child: Image.asset(filePreviewPath),
+                        child: Image.asset(chat.filePreviewPath!),
                       ),
                     ),
                   Expanded(
                     child: Text(
-                      lastMessage,
+                      chat.lastMessage,
                       maxLines: 1,
-                      overflow: TextOverflow.clip,
+                      // The design ends long messages with "...".
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 15,
                         height: 1.2,
                         fontWeight: FontWeight(400),
-                        color: isLastMessageFile
+                        color: chat.filePreviewPath != null
                             ? Color(0xFF168BDB)
                             : Color(0xFF82868A),
                       ),
@@ -703,17 +694,17 @@ Widget chatItem({
         Column(
           crossAxisAlignment: .end,
           children: [
-            if (isPinned)
+            if (chat.isPinned)
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 6),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: isMuted ? Color(0xFFE6E7E8) : Color(0xFFD0E8F8),
+                  color: chat.isMuted ? Color(0xFFE6E7E8) : Color(0xFFD0E8F8),
                 ),
                 child: Row(
                   mainAxisSize: .min,
                   children: [
-                    if (hasSeenTick)
+                    if (chat.hasSeenTick)
                       Padding(
                         padding: const EdgeInsets.only(right: 6.0),
                         child: SizedBox(
@@ -726,7 +717,7 @@ Widget chatItem({
                       width: 10,
                       height: 10,
                       child: Image.asset(
-                        isMuted
+                        chat.isMuted
                             ? 'assets/images/muted_pin.png'
                             : 'assets/images/unmuted_pin.png',
                       ),
@@ -735,21 +726,23 @@ Widget chatItem({
                       width: 5,
                     ),
                     Text(
-                      lastMessageTime,
+                      chat.lastMessageTime,
                       style: TextStyle(
                         fontSize: 11,
                         height: 1.4,
-                        color: isMuted ? Color(0xFF82868A) : Color(0xFF168BDB),
+                        color: chat.isMuted
+                            ? Color(0xFF82868A)
+                            : Color(0xFF168BDB),
                       ),
                     ),
                   ],
                 ),
               ),
-            if (!isPinned)
+            if (!chat.isPinned)
               Row(
                 mainAxisSize: .min,
                 children: [
-                  if (hasSeenTick)
+                  if (chat.hasSeenTick)
                     Padding(
                       padding: const EdgeInsets.only(right: 6.0),
                       child: SizedBox(
@@ -759,11 +752,14 @@ Widget chatItem({
                       ),
                     ),
                   Text(
-                    lastMessageTime,
+                    chat.lastMessageTime,
                     style: TextStyle(
                       fontSize: 11,
                       height: 1.4,
-                      color: Color(0xFF82868A),
+                      // In the design the time is blue next to the read ticks.
+                      color: chat.hasSeenTick
+                          ? Color(0xFF168BDB)
+                          : Color(0xFF82868A),
                     ),
                   ),
                 ],
@@ -774,7 +770,7 @@ Widget chatItem({
             Row(
               mainAxisSize: .min,
               children: [
-                if (type == ChatItemType.bot)
+                if (chat.type == ChatItemType.bot)
                   makeTappable(
                     useFlutterWidgets,
                     Container(
@@ -798,16 +794,19 @@ Widget chatItem({
                     ),
                   ),
                 if (hasMessageCount)
+                  // Same idea as the tab bar badge: a circle for one digit,
+                  // a pill for more.
                   Container(
-                    width: 20,
                     height: 20,
-                    padding: EdgeInsets.symmetric(vertical: 2.5, horizontal: 6),
+                    constraints: BoxConstraints(minWidth: 20),
+                    alignment: .center,
+                    padding: EdgeInsets.symmetric(horizontal: 6),
                     decoration: BoxDecoration(
-                      shape: .circle,
+                      borderRadius: BorderRadius.circular(10),
                       color: Color(0xFF168BDB),
                     ),
                     child: Text(
-                      '$messageCount',
+                      '${chat.messageCount}',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.1,

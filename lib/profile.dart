@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() {
-  runApp(const MaterialApp(home: Profile()));
+  runApp(
+    const MaterialApp(
+      // Hide the red DEBUG banner so the screen matches the Figma frame.
+      debugShowCheckedModeBanner: false,
+      home: Profile(),
+    ),
+  );
 }
 
 class Profile extends StatelessWidget {
@@ -53,6 +60,8 @@ PreferredSizeWidget profileAppBar() {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // White status bar icons, because the header behind them is blue.
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         automaticallyImplyLeading: false,
         leadingWidth: 44,
         leading: Padding(
@@ -286,7 +295,7 @@ Widget profileDetails() {
           SizedBox(
             height: 14,
           ),
-          profileDetailItem('@dino', 'Bio'),
+          profileDetailItem('@dino', 'Username'),
           SizedBox(
             height: 14,
           ),
