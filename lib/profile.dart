@@ -286,7 +286,7 @@ Widget profileDetails() {
           SizedBox(
             height: 14,
           ),
-          profileDetailItem('@dino', 'Bio'),
+          profileDetailItem('@dino', 'Username'),
           SizedBox(
             height: 14,
           ),
