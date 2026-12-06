@@ -621,12 +621,18 @@ Widget chatItem({
             children: [
               Row(
                 children: [
-                  Text(
-                    name,
-                    style: TextStyle(
-                      fontSize: 15,
-                      height: 1.2,
-                      fontWeight: FontWeight(500),
+                  // Flexible lets a long name shrink and end with "..."
+                  // instead of pushing the icons off the row.
+                  Flexible(
+                    child: Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15,
+                        height: 1.2,
+                        fontWeight: FontWeight(500),
+                      ),
                     ),
                   ),
                   if (type != ChatItemType.saved && isMuted)
@@ -681,7 +687,8 @@ Widget chatItem({
                     child: Text(
                       lastMessage,
                       maxLines: 1,
-                      overflow: TextOverflow.clip,
+                      // The design ends long messages with "...".
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 15,
                         height: 1.2,
