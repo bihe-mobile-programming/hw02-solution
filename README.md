@@ -1,17 +1,43 @@
-# telegram_clone
+# Homework 02 - Telegram screens
 
-A new Flutter project.
+This is the solution for Homework 02. It builds two screens from the Telegram
+Figma design: the chat list and the profile.
 
-## Getting Started
+The two screens are not connected yet. You will connect them in a later
+assignment. For now, each screen has its own `main` method.
 
-This project is a starting point for a Flutter application.
+## Run the app
 
-A few resources to get you started if this is your first Flutter project:
+Run the chat list:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Run the profile screen:
+
+```bash
+flutter run -t lib/profile.dart
+```
+
+## Two ways to build the same design
+
+Both screens have a `useFlutterWidgets` switch:
+
+- `true` (the default) uses Flutter's ready-made widgets, such as `AppBar`,
+  `IconButton`, `TextButton` and `FloatingActionButton`. These widgets
+  respond to taps.
+- `false` builds the same design with plain `Container`, `Row`, `Column` and
+  `Stack` widgets. Nothing responds to taps.
+
+Change the default value in `HomePage` (`lib/main.dart`) or `Profile`
+(`lib/profile.dart`) to compare the two.
+
+## Run the tests
+
+```bash
+flutter test
+```
+
+The tests build each screen at the Figma size (412 x 917) and check that the
+main text is on the screen.
