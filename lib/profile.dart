@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() {
   runApp(const MaterialApp(home: Profile()));
@@ -53,6 +54,8 @@ PreferredSizeWidget profileAppBar() {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // White status bar icons, because the header behind them is blue.
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         automaticallyImplyLeading: false,
         leadingWidth: 44,
         leading: Padding(
