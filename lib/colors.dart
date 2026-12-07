@@ -14,6 +14,12 @@ const newChatButtonBlue = Color(0xFF168DDB);
 const tabBarBackground = Color(0xFFFCFCFC);
 const storyGreen = Color(0xFF01C775);
 const storyBlue = Color(0xFF00A7F5);
+// The ring around a story that has not been seen yet.
+const storyGradient = LinearGradient(
+  colors: [storyGreen, storyBlue],
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+);
 const storyRed = Color(0xFFE03A55);
 const telegramGreen = Color(0xFF29B535);
 const pinnedBackground = Color(0xFFD0E8F8);

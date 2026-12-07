@@ -148,81 +148,50 @@ Widget storyAvatars() {
       child: makeTappable(
         Stack(
           children: [
-            Stack(
-              children: [
-                Positioned(
-                  left: 44,
-                  child: buildCircle(
-                    32,
-                    firstColor: storyGreen,
-                    secondColor: storyBlue,
-                  ),
-                ),
-                Positioned(
-                  left: 22,
-                  child: buildCircle(
-                    32,
-                    firstColor: storyGreen,
-                    secondColor: storyBlue,
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  child: buildCircle(
-                    32,
-                    firstColor: storyRed,
-                  ),
-                ),
-              ],
+            // The three rings go first, so every picture is drawn above them.
+            storyRing(left: 44, gradient: storyGradient),
+            storyRing(left: 22, gradient: storyGradient),
+            storyRing(left: 0, color: storyRed),
+            storyPicture(
+              left: 44,
+              child: ClipOval(
+                child: Image.asset('assets/images/Pepe.png', fit: BoxFit.cover),
+              ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(2),
-              child: Stack(
-                children: [
-                  Positioned(
-                    left: 44,
-                    child: buildCircle(
-                      28,
-                      firstColor: Colors.white,
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/images/Pepe.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 22,
-                    child: buildCircle(
-                      28,
-                      firstColor: Colors.white,
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/images/Dog.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    child: buildCircle(
-                      28,
-                      firstColor: Colors.white,
-                      child: CircleAvatar(
-                        backgroundColor: storyRed,
-                        child: Image.asset('assets/images/Strawberry.png'),
-                      ),
-                    ),
-                  ),
-                ],
+            storyPicture(
+              left: 22,
+              child: ClipOval(
+                child: Image.asset('assets/images/Dog.png', fit: BoxFit.cover),
+              ),
+            ),
+            storyPicture(
+              left: 0,
+              child: CircleAvatar(
+                backgroundColor: storyRed,
+                child: Image.asset('assets/images/Strawberry.png'),
               ),
             ),
           ],
         ),
       ),
     ),
+  );
+}
+
+// The coloured ring around one story picture.
+Widget storyRing({required double left, Color? color, Gradient? gradient}) {
+  return Positioned(
+    left: left,
+    child: buildCircle(32, color: color, gradient: gradient),
+  );
+}
+
+// One story picture with its white border, 2 pixels inside its ring.
+Widget storyPicture({required double left, required Widget child}) {
+  return Positioned(
+    left: left + 2,
+    top: 2,
+    child: buildCircle(28, color: Colors.white, child: child),
   );
 }
 
@@ -295,8 +264,6 @@ Widget buildTabBarItem({
   int? unreadCount,
   required bool isMuted,
 }) {
-  bool hasUnreadCount = unreadCount != null;
-
   return Flexible(
     child: makeTappable(
       Container(
@@ -322,27 +289,14 @@ Widget buildTabBarItem({
               SizedBox(
                 width: 4,
               ),
-              if (hasUnreadCount)
-                // A minimum width instead of a fixed width: one digit still
-                // makes a circle, and "12" or "99+" makes a wider pill.
-                Container(
+              if (unreadCount != null)
+                unreadBadge(
+                  unreadCount,
                   height: 16,
-                  constraints: BoxConstraints(minWidth: 16),
-                  alignment: .center,
-                  padding: EdgeInsets.symmetric(horizontal: 4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: isMuted ? mutedText : telegramBlue,
-                  ),
-                  child: Text(
-                    '$unreadCount',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight(400),
-                      color: Colors.white,
-                      height: 1.2,
-                    ),
-                  ),
+                  horizontalPadding: 4,
+                  fontSize: 10,
+                  lineHeight: 1.2,
+                  color: isMuted ? mutedText : telegramBlue,
                 ),
             ],
           ),
@@ -352,30 +306,54 @@ Widget buildTabBarItem({
   );
 }
 
+// A circle filled with one colour or with a gradient.
 Widget buildCircle(
   double diameter, {
-  double? padding,
-  Color? firstColor,
-  Color? secondColor,
+  double padding = 1.5,
+  Color? color,
+  Gradient? gradient,
   Widget? child,
 }) {
-  bool isGradient = (firstColor != null && secondColor != null);
   return Container(
     width: diameter,
     height: diameter,
-    padding: EdgeInsets.all(padding ?? 1.5),
+    padding: EdgeInsets.all(padding),
     decoration: BoxDecoration(
       shape: .circle,
-      color: isGradient ? null : firstColor ?? secondColor,
-      gradient: isGradient
-          ? LinearGradient(
-              colors: [firstColor, secondColor],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            )
-          : null,
+      color: color,
+      gradient: gradient,
     ),
     child: child,
+  );
+}
+
+// A badge with a number: a circle for one digit, a wider pill for more.
+Widget unreadBadge(
+  int count, {
+  required double height,
+  required double horizontalPadding,
+  required double fontSize,
+  required double lineHeight,
+  required Color color,
+}) {
+  return Container(
+    height: height,
+    // A minimum width instead of a fixed width, so "12" or "99+" fits.
+    constraints: BoxConstraints(minWidth: height),
+    alignment: .center,
+    padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(height / 2),
+      color: color,
+    ),
+    child: Text(
+      '$count',
+      style: TextStyle(
+        fontSize: fontSize,
+        height: lineHeight,
+        color: Colors.white,
+      ),
+    ),
   );
 }
 
@@ -535,19 +513,15 @@ Widget chatItemAvatar({
     width: 52,
     child: Stack(
       children: [
-        buildCircle(
-          52,
-          padding: hasStory ? 2 : 0,
-          firstColor: hasStory ? storyGreen : null,
-          secondColor: hasStory ? storyBlue : null,
-          child: hasStory
-              ? buildCircle(
-                  50,
-                  firstColor: Colors.white,
-                  child: child,
-                )
-              : child,
-        ),
+        if (hasStory)
+          buildCircle(
+            52,
+            padding: 2,
+            gradient: storyGradient,
+            child: buildCircle(48, color: Colors.white, child: child),
+          )
+        else
+          SizedBox(width: 52, height: 52, child: child),
         if (isOnline)
           Positioned(
             top: 39,
@@ -658,129 +632,106 @@ Widget chatItemMessage(Chat chat) {
 }
 
 Widget chatItemDetails(Chat chat) {
-  bool hasUnreadCount = chat.unreadCount != null;
+  int? unreadCount = chat.unreadCount;
 
   return Column(
     crossAxisAlignment: .end,
     children: [
-      if (chat.isPinned)
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 6),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: chat.isMuted ? mutedPinnedBackground : pinnedBackground,
-          ),
-          child: Row(
-            mainAxisSize: .min,
-            children: [
-              if (chat.hasSeenTick)
-                Padding(
-                  padding: const EdgeInsets.only(right: 6.0),
-                  child: SizedBox(
-                    width: 16,
-                    height: 8,
-                    child: Image.asset('assets/images/seen.png'),
-                  ),
-                ),
-              SizedBox(
-                width: 10,
-                height: 10,
-                child: Image.asset(
-                  chat.isMuted
-                      ? 'assets/images/muted_pin.png'
-                      : 'assets/images/unmuted_pin.png',
-                ),
-              ),
-              SizedBox(
-                width: 5,
-              ),
-              Text(
-                chat.lastMessageTime,
-                style: TextStyle(
-                  fontSize: 11,
-                  height: 1.4,
-                  color: chat.isMuted ? mutedText : telegramBlue,
-                ),
-              ),
-            ],
-          ),
-        ),
-      if (!chat.isPinned)
-        Row(
-          mainAxisSize: .min,
-          children: [
-            if (chat.hasSeenTick)
-              Padding(
-                padding: const EdgeInsets.only(right: 6.0),
-                child: SizedBox(
-                  width: 16,
-                  height: 8,
-                  child: Image.asset('assets/images/seen.png'),
-                ),
-              ),
-            Text(
-              chat.lastMessageTime,
-              style: TextStyle(
-                fontSize: 11,
-                height: 1.4,
-                // In the design the time is blue next to the read ticks.
-                color: chat.hasSeenTick ? telegramBlue : mutedText,
-              ),
-            ),
-          ],
-        ),
-      SizedBox(
-        height: 10,
-      ),
+      chatItemTime(chat),
+      SizedBox(height: 10),
       Row(
         mainAxisSize: .min,
         children: [
           if (chat.chatType == ChatItemType.bot)
-            makeTappable(
-              Container(
-                margin: EdgeInsets.only(right: hasUnreadCount ? 6 : 0),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: telegramBlue,
-                ),
-                padding: EdgeInsets.symmetric(
-                  vertical: 6,
-                  horizontal: 13,
-                ),
-                child: Text(
-                  'Open',
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.1,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
+            Padding(
+              padding: EdgeInsets.only(right: unreadCount != null ? 6 : 0),
+              child: openButton(),
             ),
-          if (hasUnreadCount)
-            // Same idea as the tab bar badge: a circle for one digit,
-            // a pill for more.
-            Container(
+          if (unreadCount != null)
+            unreadBadge(
+              unreadCount,
               height: 20,
-              constraints: BoxConstraints(minWidth: 20),
-              alignment: .center,
-              padding: EdgeInsets.symmetric(horizontal: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: telegramBlue,
-              ),
-              child: Text(
-                '${chat.unreadCount}',
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.1,
-                  color: Colors.white,
-                ),
-              ),
+              horizontalPadding: 6,
+              fontSize: 13,
+              lineHeight: 1.1,
+              color: telegramBlue,
             ),
         ],
       ),
     ],
+  );
+}
+
+// The time of the last message, with the read ticks and the pin icon.
+// A pinned chat shows them inside a small rounded box.
+Widget chatItemTime(Chat chat) {
+  // In the design the time is blue next to the read ticks,
+  // and in a pinned chat that is not muted.
+  bool isBlue = chat.isPinned ? !chat.isMuted : chat.hasSeenTick;
+
+  Widget time = Row(
+    mainAxisSize: .min,
+    children: [
+      if (chat.hasSeenTick)
+        Padding(
+          padding: EdgeInsets.only(right: 6),
+          child: SizedBox(
+            width: 16,
+            height: 8,
+            child: Image.asset('assets/images/seen.png'),
+          ),
+        ),
+      if (chat.isPinned)
+        Padding(
+          padding: EdgeInsets.only(right: 5),
+          child: SizedBox(
+            width: 10,
+            height: 10,
+            child: Image.asset(
+              chat.isMuted
+                  ? 'assets/images/muted_pin.png'
+                  : 'assets/images/unmuted_pin.png',
+            ),
+          ),
+        ),
+      Text(
+        chat.lastMessageTime,
+        style: TextStyle(
+          fontSize: 11,
+          height: 1.4,
+          color: isBlue ? telegramBlue : mutedText,
+        ),
+      ),
+    ],
+  );
+
+  if (!chat.isPinned) {
+    return time;
+  }
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: 6),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: chat.isMuted ? mutedPinnedBackground : pinnedBackground,
+    ),
+    child: time,
+  );
+}
+
+// The "Open" button of a bot chat.
+Widget openButton() {
+  return makeTappable(
+    Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        color: telegramBlue,
+      ),
+      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 13),
+      child: Text(
+        'Open',
+        style: TextStyle(fontSize: 14, height: 1.1, color: Colors.white),
+      ),
+    ),
   );
 }
 
