@@ -56,7 +56,7 @@ class HomePage extends StatelessWidget {
           ),
           floatingActionButton: Padding(
             // Scaffold already leaves 16 pixels at the right and bottom.
-            padding: EdgeInsets.only(right: 4, bottom: 86),
+            padding: EdgeInsets.only(right: 4, bottom: 60),
             child: newChatButton(),
           ),
         ),
@@ -814,7 +814,7 @@ Widget chatItemDetails(Chat chat) {
 
 Widget buildBottomNavBar() {
   return Padding(
-    padding: EdgeInsets.symmetric(horizontal: 42, vertical: 32),
+    padding: EdgeInsets.only(top: 14, left: 42, bottom: 32, right: 42),
     child: Container(
       width: 328,
       height: 56,
