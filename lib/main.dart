@@ -40,15 +40,7 @@ class HomePage extends StatelessWidget {
           primary: false,
           backgroundColor: Colors.white,
           appBar: chatAppBar(title),
-          body: Stack(
-            children: [
-              Column(
-                children: [
-                  Expanded(child: chatBody()),
-                ],
-              ),
-            ],
-          ),
+          body: chatBody(),
           floatingActionButton: Padding(
             // Scaffold already leaves 16 pixels at the right and bottom.
             padding: EdgeInsets.only(right: 4, bottom: 60),
@@ -60,7 +52,7 @@ class HomePage extends StatelessWidget {
   }
 }
 
-PreferredSizeWidget? chatAppBar(String title) {
+PreferredSizeWidget chatAppBar(String title) {
   return PreferredSize(
     preferredSize: Size.fromHeight(52 + 64),
     child: Padding(
@@ -238,14 +230,9 @@ Widget chatBody() {
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: 12),
     child: Column(
-      mainAxisSize: MainAxisSize.max,
-      mainAxisAlignment: .start,
-      crossAxisAlignment: .center,
       children: [
         buildTabBar(),
-        Expanded(
-          child: chatList(),
-        ),
+        Expanded(child: chatList()),
         buildBottomNavBar(),
       ],
     ),
@@ -506,7 +493,7 @@ Widget chatList() {
 }
 
 Widget chatItem(Chat chat) {
-  return Container(
+  return Padding(
     padding: EdgeInsets.symmetric(vertical: 10),
     child: Row(
       children: [
@@ -910,7 +897,6 @@ Widget bottomNavBarItem({
             )
           : null,
       child: Column(
-        mainAxisSize: .max,
         children: [
           SizedBox(
             width: isProfile ? 32 : 24,

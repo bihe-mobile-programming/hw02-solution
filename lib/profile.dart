@@ -397,7 +397,6 @@ Widget bottomNavBarItem({
             )
           : null,
       child: Column(
-        mainAxisSize: .max,
         children: [
           SizedBox(
             width: isProfile ? 32 : 24,
