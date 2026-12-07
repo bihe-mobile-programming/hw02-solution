@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'colors.dart';
+import 'sizes.dart';
+
 void main() {
   runApp(
     const MaterialApp(
@@ -11,26 +14,21 @@ void main() {
   );
 }
 
+// The height of the blue header in the Figma frame.
+const profileHeaderHeight = 333.0;
+
 class Profile extends StatelessWidget {
   const Profile({super.key});
-
-  static const designWidth = 412.0;
-  static const contentWidth = 388.0;
-  static const profileHeaderHeight = 333.0;
-  static const profileBackground = Color(0xFFF0F0F0);
-  static const profileHeaderBlue = Color(0xFF4890BF);
-  static const profileActionBlue = Color(0xFA63A1C9);
-  static const profileOnlineText = Color(0xFFC3F1F1);
 
   @override
   Widget build(BuildContext context) {
     // The Figma width is the maximum; narrower screens use the available width.
     return Center(
       child: SizedBox(
-        width: Profile.designWidth,
+        width: designWidth,
         child: Scaffold(
           primary: false,
-          backgroundColor: Profile.profileBackground,
+          backgroundColor: profileBackground,
           // The profile background continues behind the transparent AppBar.
           extendBodyBehindAppBar: true,
           appBar: profileAppBar(),
@@ -96,19 +94,19 @@ Widget profileIcon(String iconPath) {
 
 Widget profileHeader() {
   return SizedBox(
-    height: Profile.profileHeaderHeight,
+    height: profileHeaderHeight,
     child: Stack(
       children: [
         Container(
-          width: Profile.designWidth,
-          height: Profile.profileHeaderHeight,
-          color: Profile.profileHeaderBlue,
+          width: designWidth,
+          height: profileHeaderHeight,
+          color: profileHeaderBlue,
         ),
         Positioned(
           top: -5,
           left: 0,
           right: 0,
-          height: Profile.profileHeaderHeight,
+          height: profileHeaderHeight,
           child: Image.asset('assets/images/profile_background.png'),
         ),
         Column(
@@ -138,7 +136,7 @@ Widget profileSummary() {
           decoration: BoxDecoration(
             shape: .circle,
             boxShadow: [
-              BoxShadow(color: Color(0xFF6BB2D8), blurRadius: 10),
+              BoxShadow(color: profileAvatarGlow, blurRadius: 10),
             ],
           ),
           child: CircleAvatar(
@@ -172,7 +170,7 @@ Widget profileSummary() {
         style: TextStyle(
           fontSize: 14,
           height: 1.5,
-          color: Profile.profileOnlineText,
+          color: profileOnlineText,
         ),
       ),
     ],
@@ -225,7 +223,7 @@ Widget profileButton(String iconPath, String title) {
   return Expanded(
     child: TextButton(
       style: TextButton.styleFrom(
-        backgroundColor: Profile.profileActionBlue,
+        backgroundColor: profileActionBlue,
         foregroundColor: Colors.white,
         padding: EdgeInsets.all(6),
         shape: RoundedRectangleBorder(
@@ -244,7 +242,7 @@ Widget profileDetails() {
   return Padding(
     padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
     child: Container(
-      width: Profile.contentWidth,
+      width: contentWidth,
       height: 180,
       padding: EdgeInsets.symmetric(horizontal: 19, vertical: 7),
       decoration: BoxDecoration(
@@ -280,7 +278,7 @@ Widget profileDetailItem(String value, String label) {
       ),
       Text(
         label,
-        style: TextStyle(fontSize: 12, height: 1.8, color: Color(0xFA82868A)),
+        style: TextStyle(fontSize: 12, height: 1.8, color: profileLabelText),
       ),
     ],
   );
@@ -293,7 +291,7 @@ Widget buildBottomNavBar() {
       width: 328,
       height: 56,
       decoration: BoxDecoration(
-        color: Color(0xFFFEFEFE),
+        color: navBarBackground,
         borderRadius: BorderRadius.circular(30),
         boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 5)],
       ),
@@ -357,7 +355,7 @@ Widget buildBottomNavBar() {
                           ),
                           decoration: BoxDecoration(
                             shape: .circle,
-                            color: Color(0xFF168BDB),
+                            color: telegramBlue,
                           ),
                           child: Text(
                             '1',
@@ -394,7 +392,7 @@ Widget bottomNavBarItem({
       padding: EdgeInsets.symmetric(vertical: isProfile ? 2 : 5),
       decoration: isSelected
           ? BoxDecoration(
-              color: Color(0xFFDBEDF9),
+              color: selectedBackground,
               borderRadius: BorderRadius.circular(24),
             )
           : null,
@@ -410,7 +408,7 @@ Widget bottomNavBarItem({
           Text(
             title,
             style: TextStyle(
-              color: isSelected ? Color(0xFF168BDB) : null,
+              color: isSelected ? telegramBlue : null,
               fontWeight: isSelected ? FontWeight(700) : FontWeight(500),
               fontSize: 11,
               height: 1,

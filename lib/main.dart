@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'colors.dart';
+import 'sizes.dart';
+
 enum ChatItemType { saved, privateChat, bot, group }
 
 void main() {
@@ -26,24 +29,16 @@ class HomePage extends StatelessWidget {
     required this.title,
   });
 
-  static const telegramBlue = Color(0xFF168BDB);
-  static const telegramButtonBlue = Color(0xFF168DDB);
-  static const mutedText = Color(0xFF82868A);
-  static const surface = Color(0xFFFFFFFF);
-  static const designWidth = 412.0;
-  static const contentWidth = 388.0;
-
   final String title;
 
   @override
   Widget build(BuildContext context) {
-    // HomePage.designWidth is the Figma frame width.
     return Center(
       child: SizedBox(
-        width: HomePage.designWidth,
+        width: designWidth,
         child: Scaffold(
           primary: false,
-          backgroundColor: HomePage.surface,
+          backgroundColor: Colors.white,
           appBar: chatAppBar(title),
           body: Stack(
             children: [
@@ -77,7 +72,7 @@ PreferredSizeWidget? chatAppBar(String title) {
         titleSpacing: 24,
         // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
         actionsPadding: EdgeInsets.only(left: 5),
-        backgroundColor: HomePage.surface,
+        backgroundColor: Colors.white,
         leadingWidth: 94,
         leading: storyAvatars(),
         title: SizedBox(
@@ -89,7 +84,7 @@ PreferredSizeWidget? chatAppBar(String title) {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight(400),
-              color: HomePage.telegramBlue,
+              color: telegramBlue,
             ),
           ),
         ),
@@ -132,7 +127,7 @@ Widget newChatButton() {
     height: 46,
     child: FloatingActionButton(
       tooltip: 'Start a chat',
-      backgroundColor: HomePage.telegramButtonBlue,
+      backgroundColor: newChatButtonBlue,
       elevation: 0,
       shape: CircleBorder(),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -167,23 +162,23 @@ Widget storyAvatars() {
                   left: 44,
                   child: buildCircle(
                     32,
-                    firstColor: Color(0xFF01C775),
-                    secondColor: Color(0xFF00A7F5),
+                    firstColor: storyGreen,
+                    secondColor: storyBlue,
                   ),
                 ),
                 Positioned(
                   left: 22,
                   child: buildCircle(
                     32,
-                    firstColor: Color(0xFF01C775),
-                    secondColor: Color(0xFF00A7F5),
+                    firstColor: storyGreen,
+                    secondColor: storyBlue,
                   ),
                 ),
                 Positioned(
                   left: 0,
                   child: buildCircle(
                     32,
-                    firstColor: Color(0xFFE03A55),
+                    firstColor: storyRed,
                   ),
                 ),
               ],
@@ -196,7 +191,7 @@ Widget storyAvatars() {
                     left: 44,
                     child: buildCircle(
                       28,
-                      firstColor: Color(0xFFFFFFFF),
+                      firstColor: Colors.white,
                       child: ClipOval(
                         child: Image.asset(
                           'assets/images/Pepe.png',
@@ -209,7 +204,7 @@ Widget storyAvatars() {
                     left: 22,
                     child: buildCircle(
                       28,
-                      firstColor: Color(0xFFFFFFFF),
+                      firstColor: Colors.white,
                       child: ClipOval(
                         child: Image.asset(
                           'assets/images/Dog.png',
@@ -222,9 +217,9 @@ Widget storyAvatars() {
                     left: 0,
                     child: buildCircle(
                       28,
-                      firstColor: Color(0xFFFFFFFF),
+                      firstColor: Colors.white,
                       child: CircleAvatar(
-                        backgroundColor: Color(0xFFE03A55),
+                        backgroundColor: storyRed,
                         child: Image.asset('assets/images/Strawberry.png'),
                       ),
                     ),
@@ -260,14 +255,14 @@ Widget chatBody() {
 Widget buildTabBar() {
   return SizedBox(
     height: 52,
-    width: HomePage.designWidth,
+    width: designWidth,
     child: Center(
       child: Container(
-        width: HomePage.contentWidth,
+        width: contentWidth,
         height: 36,
         padding: EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: Color(0xFFFCFCFC),
+          color: tabBarBackground,
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
@@ -322,7 +317,7 @@ Widget buildTabBarItem({
         height: 28,
         decoration: isSelected
             ? BoxDecoration(
-                color: Color(0xFFDBEDF9),
+                color: selectedBackground,
                 borderRadius: BorderRadius.circular(14),
               )
             : null,
@@ -333,9 +328,7 @@ Widget buildTabBarItem({
               Text(
                 title,
                 style: TextStyle(
-                  color: isSelected
-                      ? HomePage.telegramBlue
-                      : HomePage.mutedText,
+                  color: isSelected ? telegramBlue : mutedText,
                   fontWeight: FontWeight(500),
                 ),
               ),
@@ -352,7 +345,7 @@ Widget buildTabBarItem({
                   padding: EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: isMuted ? HomePage.mutedText : HomePage.telegramBlue,
+                    color: isMuted ? mutedText : telegramBlue,
                   ),
                   child: Text(
                     '$unreadCount',
@@ -472,7 +465,7 @@ final List<Chat> chats = [
     isMuted: true,
     avatarWidget: CircleAvatar(
       radius: 26,
-      backgroundColor: Color(0xFF29B535),
+      backgroundColor: telegramGreen,
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: Image.asset('assets/images/Trex.png'),
@@ -558,8 +551,8 @@ Widget chatItemAvatar({
         buildCircle(
           52,
           padding: hasStory ? 2 : 0,
-          firstColor: hasStory ? Color(0xFF01C775) : null,
-          secondColor: hasStory ? Color(0xFF00A7F5) : null,
+          firstColor: hasStory ? storyGreen : null,
+          secondColor: hasStory ? storyBlue : null,
           child: hasStory
               ? buildCircle(
                   50,
@@ -582,7 +575,7 @@ Widget chatItemAvatar({
                   height: 8,
                   decoration: BoxDecoration(
                     shape: .circle,
-                    color: Color(0xFF29B535),
+                    color: telegramGreen,
                   ),
                 ),
               ),
@@ -640,7 +633,7 @@ Widget chatItemMessage(Chat chat) {
         Text(
           '${chat.previewSenderName}: ',
           style: TextStyle(
-            color: HomePage.telegramBlue,
+            color: telegramBlue,
             fontSize: 15,
             height: 1.2,
             fontWeight: FontWeight(400),
@@ -669,9 +662,7 @@ Widget chatItemMessage(Chat chat) {
             fontSize: 15,
             height: 1.2,
             fontWeight: FontWeight(400),
-            color: chat.filePreviewAssetPath != null
-                ? HomePage.telegramBlue
-                : HomePage.mutedText,
+            color: chat.filePreviewAssetPath != null ? telegramBlue : mutedText,
           ),
         ),
       ),
@@ -690,9 +681,7 @@ Widget chatItemDetails(Chat chat) {
           padding: EdgeInsets.symmetric(horizontal: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
-            color: chat.isMuted
-                ? const Color(0xFFE6E7E8)
-                : const Color(0xFFD0E8F8),
+            color: chat.isMuted ? mutedPinnedBackground : pinnedBackground,
           ),
           child: Row(
             mainAxisSize: .min,
@@ -723,9 +712,7 @@ Widget chatItemDetails(Chat chat) {
                 style: TextStyle(
                   fontSize: 11,
                   height: 1.4,
-                  color: chat.isMuted
-                      ? HomePage.mutedText
-                      : HomePage.telegramBlue,
+                  color: chat.isMuted ? mutedText : telegramBlue,
                 ),
               ),
             ],
@@ -750,9 +737,7 @@ Widget chatItemDetails(Chat chat) {
                 fontSize: 11,
                 height: 1.4,
                 // In the design the time is blue next to the read ticks.
-                color: chat.hasSeenTick
-                    ? HomePage.telegramBlue
-                    : HomePage.mutedText,
+                color: chat.hasSeenTick ? telegramBlue : mutedText,
               ),
             ),
           ],
@@ -769,7 +754,7 @@ Widget chatItemDetails(Chat chat) {
                 margin: EdgeInsets.only(right: hasUnreadCount ? 6 : 0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14),
-                  color: HomePage.telegramBlue,
+                  color: telegramBlue,
                 ),
                 padding: EdgeInsets.symmetric(
                   vertical: 6,
@@ -795,7 +780,7 @@ Widget chatItemDetails(Chat chat) {
               padding: EdgeInsets.symmetric(horizontal: 6),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: HomePage.telegramBlue,
+                color: telegramBlue,
               ),
               child: Text(
                 '${chat.unreadCount}',
@@ -819,7 +804,7 @@ Widget buildBottomNavBar() {
       width: 328,
       height: 56,
       decoration: BoxDecoration(
-        color: Color(0xFFFEFEFE),
+        color: navBarBackground,
         borderRadius: BorderRadius.circular(30),
         boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 5)],
       ),
@@ -883,7 +868,7 @@ Widget buildBottomNavBar() {
                           ),
                           decoration: BoxDecoration(
                             shape: .circle,
-                            color: Color(0xFF168BDB),
+                            color: telegramBlue,
                           ),
                           child: Text(
                             '1',
@@ -920,7 +905,7 @@ Widget bottomNavBarItem({
       padding: EdgeInsets.symmetric(vertical: isProfile ? 2 : 5),
       decoration: isSelected
           ? BoxDecoration(
-              color: Color(0xFFDBEDF9),
+              color: selectedBackground,
               borderRadius: BorderRadius.circular(24),
             )
           : null,
@@ -936,7 +921,7 @@ Widget bottomNavBarItem({
           Text(
             title,
             style: TextStyle(
-              color: isSelected ? Color(0xFF168BDB) : null,
+              color: isSelected ? telegramBlue : null,
               fontWeight: isSelected ? FontWeight(700) : FontWeight(500),
               fontSize: 11,
               height: 1,
