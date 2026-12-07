@@ -513,8 +513,6 @@ Widget chatList() {
 }
 
 Widget chatItem(Chat chat) {
-  bool hasUnreadCount = chat.unreadCount != null;
-
   return Container(
     padding: EdgeInsets.symmetric(vertical: 10),
     child: Row(
@@ -530,224 +528,18 @@ Widget chatItem(Chat chat) {
         Expanded(
           child: Column(
             children: [
-              Row(
-                children: [
-                  // Flexible lets a long name shrink and end with "..."
-                  // instead of pushing the icons off the row.
-                  Flexible(
-                    child: Text(
-                      chat.displayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.2,
-                        fontWeight: FontWeight(500),
-                      ),
-                    ),
-                  ),
-                  if (chat.chatType != ChatItemType.saved && chat.isMuted)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 6.0),
-                      child: SizedBox(
-                        width: 9,
-                        height: 10,
-                        child: Image.asset('assets/images/muted.png'),
-                      ),
-                    ),
-                  if (chat.chatType != ChatItemType.saved &&
-                      chat.statusIconAssetPath != null)
-                    Padding(
-                      padding: EdgeInsets.only(left: 4),
-                      child: SizedBox(
-                        width: 12,
-                        height: 12,
-                        child: Image.asset(chat.statusIconAssetPath!),
-                      ),
-                    ),
-                ],
-              ),
+              chatItemTitle(chat),
               SizedBox(
                 height: 6,
               ),
-              Row(
-                children: [
-                  if (chat.chatType == ChatItemType.group &&
-                      chat.previewSenderName != null)
-                    Text(
-                      '${chat.previewSenderName}: ',
-                      style: TextStyle(
-                        color: HomePage.telegramBlue,
-                        fontSize: 15,
-                        height: 1.2,
-                        fontWeight: FontWeight(400),
-                      ),
-                    ),
-                  if (chat.filePreviewAssetPath != null)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        clipBehavior: Clip.antiAlias,
-                        width: 18,
-                        height: 18,
-                        child: Image.asset(chat.filePreviewAssetPath!),
-                      ),
-                    ),
-                  Expanded(
-                    child: Text(
-                      chat.lastMessagePreview,
-                      maxLines: 1,
-                      // The design ends long messages with "...".
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.2,
-                        fontWeight: FontWeight(400),
-                        color: chat.filePreviewAssetPath != null
-                            ? HomePage.telegramBlue
-                            : HomePage.mutedText,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              chatItemMessage(chat),
             ],
           ),
         ),
         SizedBox(
           width: 12,
         ),
-        Column(
-          crossAxisAlignment: .end,
-          children: [
-            if (chat.isPinned)
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 6),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: chat.isMuted
-                      ? const Color(0xFFE6E7E8)
-                      : const Color(0xFFD0E8F8),
-                ),
-                child: Row(
-                  mainAxisSize: .min,
-                  children: [
-                    if (chat.hasSeenTick)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 6.0),
-                        child: SizedBox(
-                          width: 16,
-                          height: 8,
-                          child: Image.asset('assets/images/seen.png'),
-                        ),
-                      ),
-                    SizedBox(
-                      width: 10,
-                      height: 10,
-                      child: Image.asset(
-                        chat.isMuted
-                            ? 'assets/images/muted_pin.png'
-                            : 'assets/images/unmuted_pin.png',
-                      ),
-                    ),
-                    SizedBox(
-                      width: 5,
-                    ),
-                    Text(
-                      chat.lastMessageTime,
-                      style: TextStyle(
-                        fontSize: 11,
-                        height: 1.4,
-                        color: chat.isMuted
-                            ? HomePage.mutedText
-                            : HomePage.telegramBlue,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            if (!chat.isPinned)
-              Row(
-                mainAxisSize: .min,
-                children: [
-                  if (chat.hasSeenTick)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6.0),
-                      child: SizedBox(
-                        width: 16,
-                        height: 8,
-                        child: Image.asset('assets/images/seen.png'),
-                      ),
-                    ),
-                  Text(
-                    chat.lastMessageTime,
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.4,
-                      // In the design the time is blue next to the read ticks.
-                      color: chat.hasSeenTick
-                          ? HomePage.telegramBlue
-                          : HomePage.mutedText,
-                    ),
-                  ),
-                ],
-              ),
-            SizedBox(
-              height: 10,
-            ),
-            Row(
-              mainAxisSize: .min,
-              children: [
-                if (chat.chatType == ChatItemType.bot)
-                  makeTappable(
-                    Container(
-                      margin: EdgeInsets.only(right: hasUnreadCount ? 6 : 0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        color: HomePage.telegramBlue,
-                      ),
-                      padding: EdgeInsets.symmetric(
-                        vertical: 6,
-                        horizontal: 13,
-                      ),
-                      child: Text(
-                        'Open',
-                        style: TextStyle(
-                          fontSize: 14,
-                          height: 1.1,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                if (hasUnreadCount)
-                  // Same idea as the tab bar badge: a circle for one digit,
-                  // a pill for more.
-                  Container(
-                    height: 20,
-                    constraints: BoxConstraints(minWidth: 20),
-                    alignment: .center,
-                    padding: EdgeInsets.symmetric(horizontal: 6),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      color: HomePage.telegramBlue,
-                    ),
-                    child: Text(
-                      '${chat.unreadCount}',
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.1,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
+        chatItemDetails(chat),
       ],
     ),
   );
@@ -798,6 +590,225 @@ Widget chatItemAvatar({
           ),
       ],
     ),
+  );
+}
+
+Widget chatItemTitle(Chat chat) {
+  return Row(
+    children: [
+      // Flexible lets a long name shrink and end with "..."
+      // instead of pushing the icons off the row.
+      Flexible(
+        child: Text(
+          chat.displayName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 15,
+            height: 1.2,
+            fontWeight: FontWeight(500),
+          ),
+        ),
+      ),
+      if (chat.chatType != ChatItemType.saved && chat.isMuted)
+        Padding(
+          padding: const EdgeInsets.only(left: 6.0),
+          child: SizedBox(
+            width: 9,
+            height: 10,
+            child: Image.asset('assets/images/muted.png'),
+          ),
+        ),
+      if (chat.chatType != ChatItemType.saved &&
+          chat.statusIconAssetPath != null)
+        Padding(
+          padding: EdgeInsets.only(left: 4),
+          child: SizedBox(
+            width: 12,
+            height: 12,
+            child: Image.asset(chat.statusIconAssetPath!),
+          ),
+        ),
+    ],
+  );
+}
+
+Widget chatItemMessage(Chat chat) {
+  return Row(
+    children: [
+      if (chat.chatType == ChatItemType.group && chat.previewSenderName != null)
+        Text(
+          '${chat.previewSenderName}: ',
+          style: TextStyle(
+            color: HomePage.telegramBlue,
+            fontSize: 15,
+            height: 1.2,
+            fontWeight: FontWeight(400),
+          ),
+        ),
+      if (chat.filePreviewAssetPath != null)
+        Padding(
+          padding: const EdgeInsets.only(right: 6),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            clipBehavior: Clip.antiAlias,
+            width: 18,
+            height: 18,
+            child: Image.asset(chat.filePreviewAssetPath!),
+          ),
+        ),
+      Expanded(
+        child: Text(
+          chat.lastMessagePreview,
+          maxLines: 1,
+          // The design ends long messages with "...".
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(
+            fontSize: 15,
+            height: 1.2,
+            fontWeight: FontWeight(400),
+            color: chat.filePreviewAssetPath != null
+                ? HomePage.telegramBlue
+                : HomePage.mutedText,
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+Widget chatItemDetails(Chat chat) {
+  bool hasUnreadCount = chat.unreadCount != null;
+
+  return Column(
+    crossAxisAlignment: .end,
+    children: [
+      if (chat.isPinned)
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: chat.isMuted
+                ? const Color(0xFFE6E7E8)
+                : const Color(0xFFD0E8F8),
+          ),
+          child: Row(
+            mainAxisSize: .min,
+            children: [
+              if (chat.hasSeenTick)
+                Padding(
+                  padding: const EdgeInsets.only(right: 6.0),
+                  child: SizedBox(
+                    width: 16,
+                    height: 8,
+                    child: Image.asset('assets/images/seen.png'),
+                  ),
+                ),
+              SizedBox(
+                width: 10,
+                height: 10,
+                child: Image.asset(
+                  chat.isMuted
+                      ? 'assets/images/muted_pin.png'
+                      : 'assets/images/unmuted_pin.png',
+                ),
+              ),
+              SizedBox(
+                width: 5,
+              ),
+              Text(
+                chat.lastMessageTime,
+                style: TextStyle(
+                  fontSize: 11,
+                  height: 1.4,
+                  color: chat.isMuted
+                      ? HomePage.mutedText
+                      : HomePage.telegramBlue,
+                ),
+              ),
+            ],
+          ),
+        ),
+      if (!chat.isPinned)
+        Row(
+          mainAxisSize: .min,
+          children: [
+            if (chat.hasSeenTick)
+              Padding(
+                padding: const EdgeInsets.only(right: 6.0),
+                child: SizedBox(
+                  width: 16,
+                  height: 8,
+                  child: Image.asset('assets/images/seen.png'),
+                ),
+              ),
+            Text(
+              chat.lastMessageTime,
+              style: TextStyle(
+                fontSize: 11,
+                height: 1.4,
+                // In the design the time is blue next to the read ticks.
+                color: chat.hasSeenTick
+                    ? HomePage.telegramBlue
+                    : HomePage.mutedText,
+              ),
+            ),
+          ],
+        ),
+      SizedBox(
+        height: 10,
+      ),
+      Row(
+        mainAxisSize: .min,
+        children: [
+          if (chat.chatType == ChatItemType.bot)
+            makeTappable(
+              Container(
+                margin: EdgeInsets.only(right: hasUnreadCount ? 6 : 0),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  color: HomePage.telegramBlue,
+                ),
+                padding: EdgeInsets.symmetric(
+                  vertical: 6,
+                  horizontal: 13,
+                ),
+                child: Text(
+                  'Open',
+                  style: TextStyle(
+                    fontSize: 14,
+                    height: 1.1,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+          if (hasUnreadCount)
+            // Same idea as the tab bar badge: a circle for one digit,
+            // a pill for more.
+            Container(
+              height: 20,
+              constraints: BoxConstraints(minWidth: 20),
+              alignment: .center,
+              padding: EdgeInsets.symmetric(horizontal: 6),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                color: HomePage.telegramBlue,
+              ),
+              child: Text(
+                '${chat.unreadCount}',
+                style: TextStyle(
+                  fontSize: 13,
+                  height: 1.1,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+        ],
+      ),
+    ],
   );
 }
 
