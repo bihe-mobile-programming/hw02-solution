@@ -20,18 +20,16 @@ Run the profile screen:
 flutter run -t lib/profile.dart
 ```
 
-## Two ways to build the same design
+## Files
 
-Both screens have a `useFlutterWidgets` switch:
+- `lib/main.dart` - the chat list screen.
+- `lib/profile.dart` - the profile screen.
+- `lib/colors.dart` - the colours from the Figma design. Both screens use
+  them.
+- `lib/sizes.dart` - the sizes of the Figma frame. Both screens use them.
 
-- `true` (the default) uses Flutter's ready-made widgets, such as `AppBar`,
-  `IconButton`, `TextButton` and `FloatingActionButton`. These widgets
-  respond to taps.
-- `false` builds the same design with plain `Container`, `Row`, `Column` and
-  `Stack` widgets. Nothing responds to taps.
-
-Change the default value in `HomePage` (`lib/main.dart`) or `Profile`
-(`lib/profile.dart`) to compare the two.
+The bottom navigation bar is in both screen files on purpose. It will move
+to one place when the screens are connected.
 
 ## Run the tests
 
