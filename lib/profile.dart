@@ -12,29 +12,34 @@ void main() {
 }
 
 class Profile extends StatelessWidget {
-  const Profile({super.key, this.useFlutterWidgets = true});
+  const Profile({super.key});
 
-  // Change to false for plain containers, icons, rows and columns.
-  final bool useFlutterWidgets;
+  static const designWidth = 412.0;
+  static const contentWidth = 388.0;
+  static const profileHeaderHeight = 333.0;
+  static const profileBackground = Color(0xFFF0F0F0);
+  static const profileHeaderBlue = Color(0xFF4890BF);
+  static const profileActionBlue = Color(0xFA63A1C9);
+  static const profileOnlineText = Color(0xFFC3F1F1);
 
   @override
   Widget build(BuildContext context) {
     // The Figma width is the maximum; narrower screens use the available width.
     return Center(
       child: SizedBox(
-        width: 412,
+        width: Profile.designWidth,
         child: Scaffold(
           primary: false,
-          backgroundColor: Color(0xFFF0F0F0),
+          backgroundColor: Profile.profileBackground,
           // The profile background continues behind the transparent AppBar.
-          extendBodyBehindAppBar: useFlutterWidgets,
-          appBar: useFlutterWidgets ? profileAppBar() : null,
+          extendBodyBehindAppBar: true,
+          appBar: profileAppBar(),
           body: Column(
             children: [
               Expanded(
                 child: Column(
                   children: [
-                    profileHeader(useFlutterWidgets),
+                    profileHeader(),
                     profileDetails(),
                   ],
                 ),
@@ -66,68 +71,44 @@ PreferredSizeWidget profileAppBar() {
         leadingWidth: 44,
         leading: Padding(
           padding: EdgeInsets.only(left: 6),
-          child: profileIcon('assets/images/scan.png', true),
+          child: profileIcon('assets/images/scan.png'),
         ),
         actionsPadding: EdgeInsets.only(right: 6),
-        actions: [profileIcon('assets/images/more_profile.png', true)],
+        actions: [profileIcon('assets/images/more_profile.png')],
       ),
     ),
   );
 }
 
-Widget profileIcon(String iconPath, bool useFlutterWidgets) {
-  if (useFlutterWidgets) {
-    return SizedBox(
-      width: 38,
-      height: 38,
-      child: IconButton(
-        padding: EdgeInsets.all(9),
-        onPressed: () {
-          // Add the scan or menu action here.
-        },
-        icon: Image.asset(iconPath, width: 20, height: 20),
-      ),
-    );
-  }
-  return Container(
+Widget profileIcon(String iconPath) {
+  return SizedBox(
     width: 38,
     height: 38,
-    padding: EdgeInsets.all(9),
-    child: Center(child: Image.asset(iconPath)),
-  );
-}
-
-Widget profileAppBarRow() {
-  return SizedBox(
-    height: 38,
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6),
-      child: Row(
-        children: [
-          profileIcon('assets/images/scan.png', false),
-          Spacer(),
-          profileIcon('assets/images/more_profile.png', false),
-        ],
-      ),
+    child: IconButton(
+      padding: EdgeInsets.all(9),
+      onPressed: () {
+        // Add the scan or menu action here.
+      },
+      icon: Image.asset(iconPath, width: 20, height: 20),
     ),
   );
 }
 
-Widget profileHeader(bool useFlutterWidgets) {
+Widget profileHeader() {
   return SizedBox(
-    height: 333,
+    height: Profile.profileHeaderHeight,
     child: Stack(
       children: [
         Container(
-          width: 412,
-          height: 333,
-          color: Color(0xFF4890BF),
+          width: Profile.designWidth,
+          height: Profile.profileHeaderHeight,
+          color: Profile.profileHeaderBlue,
         ),
         Positioned(
           top: -5,
           left: 0,
           right: 0,
-          height: 333,
+          height: Profile.profileHeaderHeight,
           child: Image.asset('assets/images/profile_background.png'),
         ),
         Column(
@@ -136,18 +117,11 @@ Widget profileHeader(bool useFlutterWidgets) {
             profileSummary(),
           ],
         ),
-        if (!useFlutterWidgets)
-          Positioned(
-            top: 65,
-            left: 0,
-            right: 0,
-            child: profileAppBarRow(),
-          ),
         Positioned(
           left: 14,
           right: 14,
           bottom: 16,
-          child: profileActions(useFlutterWidgets),
+          child: profileActions(),
         ),
       ],
     ),
@@ -198,34 +172,32 @@ Widget profileSummary() {
         style: TextStyle(
           fontSize: 14,
           height: 1.5,
-          color: Color(0xFFC3F1F1),
+          color: Profile.profileOnlineText,
         ),
       ),
     ],
   );
 }
 
-Widget profileActions(bool useFlutterWidgets) {
+Widget profileActions() {
   return Row(
     children: [
       profileButton(
         'assets/images/set_photo.png',
         'Set Photo',
-        useFlutterWidgets,
       ),
       SizedBox(width: 8),
-      profileButton('assets/images/edit.png', 'Edit Info', useFlutterWidgets),
+      profileButton('assets/images/edit.png', 'Edit Info'),
       SizedBox(width: 8),
       profileButton(
         'assets/images/settings_profile.png',
         'Settings',
-        useFlutterWidgets,
       ),
     ],
   );
 }
 
-Widget profileButton(String iconPath, String title, bool useFlutterWidgets) {
+Widget profileButton(String iconPath, String title) {
   Widget buttonContent = Column(
     children: [
       SizedBox(
@@ -251,37 +223,28 @@ Widget profileButton(String iconPath, String title, bool useFlutterWidgets) {
   );
 
   return Expanded(
-    child: useFlutterWidgets
-        ? TextButton(
-            style: TextButton.styleFrom(
-              backgroundColor: Color(0xFA63A1C9),
-              foregroundColor: Colors.white,
-              padding: EdgeInsets.all(6),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-            onPressed: () {
-              // Add the action for this profile button here.
-            },
-            child: buttonContent,
-          )
-        : Container(
-            padding: EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: Color(0xFA63A1C9),
-            ),
-            child: buttonContent,
-          ),
+    child: TextButton(
+      style: TextButton.styleFrom(
+        backgroundColor: Profile.profileActionBlue,
+        foregroundColor: Colors.white,
+        padding: EdgeInsets.all(6),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      onPressed: () {
+        // Add the action for this profile button here.
+      },
+      child: buttonContent,
+    ),
   );
 }
 
 Widget profileDetails() {
   return Padding(
-    padding: EdgeInsetsGeometry.symmetric(vertical: 6, horizontal: 12),
+    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
     child: Container(
-      width: 388,
+      width: Profile.contentWidth,
       height: 180,
       padding: EdgeInsets.symmetric(horizontal: 19, vertical: 7),
       decoration: BoxDecoration(
@@ -306,17 +269,17 @@ Widget profileDetails() {
   );
 }
 
-Widget profileDetailItem(String info, String title) {
+Widget profileDetailItem(String value, String label) {
   return Column(
     mainAxisSize: .min,
     crossAxisAlignment: .start,
     children: [
       Text(
-        info,
+        value,
         style: TextStyle(fontSize: 16, height: 1.5),
       ),
       Text(
-        title,
+        label,
         style: TextStyle(fontSize: 12, height: 1.8, color: Color(0xFA82868A)),
       ),
     ],
@@ -325,7 +288,7 @@ Widget profileDetailItem(String info, String title) {
 
 Widget buildBottomNavBar() {
   return Padding(
-    padding: EdgeInsetsGeometry.symmetric(horizontal: 42, vertical: 32),
+    padding: EdgeInsets.symmetric(horizontal: 42, vertical: 32),
     child: Container(
       width: 328,
       height: 56,
@@ -370,7 +333,7 @@ Widget buildBottomNavBar() {
               isSelected: true,
               isProfile: true,
               child: Stack(
-                alignment: AlignmentGeometry.bottomCenter,
+                alignment: Alignment.bottomCenter,
                 children: [
                   CircleAvatar(
                     radius: 12,
