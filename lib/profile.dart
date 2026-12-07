@@ -42,7 +42,7 @@ class Profile extends StatelessWidget {
                   ],
                 ),
               ),
-              buildBottomNavBar(),
+              bottomNavBar(),
             ],
           ),
         ),
@@ -205,9 +205,7 @@ Widget profileButton(String iconPath, String title) {
           child: Image.asset(iconPath),
         ),
       ),
-      SizedBox(
-        height: 4,
-      ),
+      SizedBox(height: 4),
       Text(
         title,
         style: TextStyle(
@@ -253,13 +251,9 @@ Widget profileDetails() {
         crossAxisAlignment: .start,
         children: [
           profileDetailItem('+888 888 888', 'Mobile'),
-          SizedBox(
-            height: 14,
-          ),
+          SizedBox(height: 14),
           profileDetailItem('@dino', 'Username'),
-          SizedBox(
-            height: 14,
-          ),
+          SizedBox(height: 14),
           profileDetailItem('Feb 01, 2002 (24 years old)', 'Birthday'),
         ],
       ),
@@ -284,7 +278,7 @@ Widget profileDetailItem(String value, String label) {
   );
 }
 
-Widget buildBottomNavBar() {
+Widget bottomNavBar() {
   return Padding(
     padding: EdgeInsets.symmetric(horizontal: 42, vertical: 32),
     child: Container(
@@ -296,7 +290,7 @@ Widget buildBottomNavBar() {
         boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 5)],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: EdgeInsets.all(4),
         child: Row(
           children: [
             bottomNavBarItem(
@@ -331,7 +325,7 @@ Widget buildBottomNavBar() {
               isSelected: true,
               isProfile: true,
               child: Stack(
-                alignment: Alignment.bottomCenter,
+                alignment: .bottomCenter,
                 children: [
                   CircleAvatar(
                     radius: 12,

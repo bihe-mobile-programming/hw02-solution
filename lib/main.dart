@@ -72,7 +72,7 @@ PreferredSizeWidget chatAppBar(String title) {
           child: Text(
             title,
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            overflow: .ellipsis,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight(400),
@@ -122,7 +122,7 @@ Widget newChatButton() {
       backgroundColor: newChatButtonBlue,
       elevation: 0,
       shape: CircleBorder(),
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      materialTapTargetSize: .shrinkWrap,
       onPressed: () {
         // Add the code for starting a chat here when that screen is ready.
       },
@@ -131,7 +131,7 @@ Widget newChatButton() {
   );
 }
 
-Widget makeTappable(Widget child) {
+Widget tappable(Widget child) {
   return InkWell(
     onTap: () {
       // Add this control's action here.
@@ -145,7 +145,7 @@ Widget storyAvatars() {
     child: SizedBox(
       width: 76,
       height: 32,
-      child: makeTappable(
+      child: tappable(
         Stack(
           children: [
             // The three rings go first, so every picture is drawn above them.
@@ -155,13 +155,13 @@ Widget storyAvatars() {
             storyPicture(
               left: 44,
               child: ClipOval(
-                child: Image.asset('assets/images/Pepe.png', fit: BoxFit.cover),
+                child: Image.asset('assets/images/Pepe.png', fit: .cover),
               ),
             ),
             storyPicture(
               left: 22,
               child: ClipOval(
-                child: Image.asset('assets/images/Dog.png', fit: BoxFit.cover),
+                child: Image.asset('assets/images/Dog.png', fit: .cover),
               ),
             ),
             storyPicture(
@@ -182,7 +182,7 @@ Widget storyAvatars() {
 Widget storyRing({required double left, Color? color, Gradient? gradient}) {
   return Positioned(
     left: left,
-    child: buildCircle(32, color: color, gradient: gradient),
+    child: circle(32, color: color, gradient: gradient),
   );
 }
 
@@ -191,7 +191,7 @@ Widget storyPicture({required double left, required Widget child}) {
   return Positioned(
     left: left + 2,
     top: 2,
-    child: buildCircle(28, color: Colors.white, child: child),
+    child: circle(28, color: Colors.white, child: child),
   );
 }
 
@@ -200,15 +200,15 @@ Widget chatBody() {
     padding: EdgeInsets.symmetric(horizontal: 12),
     child: Column(
       children: [
-        buildTabBar(),
+        tabBar(),
         Expanded(child: chatList()),
-        buildBottomNavBar(),
+        bottomNavBar(),
       ],
     ),
   );
 }
 
-Widget buildTabBar() {
+Widget tabBar() {
   return SizedBox(
     height: 52,
     width: designWidth,
@@ -229,26 +229,26 @@ Widget buildTabBar() {
         ),
         child: Row(
           children: [
-            buildTabBarItem(
+            tabBarItem(
               isSelected: true,
               title: 'All Chats',
               isMuted: false,
             ),
-            buildTabBarItem(
+            tabBarItem(
               isSelected: false,
               title: 'Groups',
               isMuted: true,
               unreadCount: 6,
             ),
-            buildTabBarItem(
+            tabBarItem(
               isSelected: false,
               title: 'WORK',
               isMuted: false,
               unreadCount: 2,
             ),
-            buildTabBarItem(
+            tabBarItem(
               isSelected: false,
-              title: "Bots",
+              title: 'Bots',
               isMuted: true,
             ),
           ],
@@ -258,14 +258,14 @@ Widget buildTabBar() {
   );
 }
 
-Widget buildTabBarItem({
+Widget tabBarItem({
   required bool isSelected,
   required String title,
   int? unreadCount,
   required bool isMuted,
 }) {
   return Flexible(
-    child: makeTappable(
+    child: tappable(
       Container(
         width: 95,
         height: 28,
@@ -286,9 +286,7 @@ Widget buildTabBarItem({
                   fontWeight: FontWeight(500),
                 ),
               ),
-              SizedBox(
-                width: 4,
-              ),
+              SizedBox(width: 4),
               if (unreadCount != null)
                 unreadBadge(
                   unreadCount,
@@ -307,7 +305,7 @@ Widget buildTabBarItem({
 }
 
 // A circle filled with one colour or with a gradient.
-Widget buildCircle(
+Widget circle(
   double diameter, {
   double padding = 1.5,
   Color? color,
@@ -404,7 +402,7 @@ final List<Chat> chats = [
     isMuted: true,
     isPinned: true,
     avatarWidget: ClipOval(
-      child: Image.asset('assets/images/Saved.png', fit: BoxFit.cover),
+      child: Image.asset('assets/images/Saved.png', fit: .cover),
     ),
   ),
   Chat(
@@ -416,7 +414,7 @@ final List<Chat> chats = [
     unreadCount: 1,
     statusIconAssetPath: 'assets/images/premium_status.png',
     avatarWidget: ClipOval(
-      child: Image.asset('assets/images/Cat.png', fit: BoxFit.cover),
+      child: Image.asset('assets/images/Cat.png', fit: .cover),
     ),
     isOnline: true,
     hasStory: true,
@@ -432,7 +430,7 @@ final List<Chat> chats = [
       radius: 26,
       backgroundColor: telegramGreen,
       child: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: EdgeInsets.all(8),
         child: Image.asset('assets/images/Trex.png'),
       ),
     ),
@@ -444,7 +442,7 @@ final List<Chat> chats = [
     lastMessagePreview: 'Check these out!',
     unreadCount: 1,
     avatarWidget: ClipOval(
-      child: Image.asset('assets/images/Penguin.png', fit: BoxFit.cover),
+      child: Image.asset('assets/images/Penguin.png', fit: .cover),
     ),
   ),
   Chat(
@@ -455,7 +453,7 @@ final List<Chat> chats = [
     unreadCount: 1,
     statusIconAssetPath: 'assets/images/blue_check.png',
     avatarWidget: ClipOval(
-      child: Image.asset('assets/images/Bot.png', fit: BoxFit.cover),
+      child: Image.asset('assets/images/Bot.png', fit: .cover),
     ),
     hasSeenTick: true,
   ),
@@ -480,23 +478,17 @@ Widget chatItem(Chat chat) {
           hasStory: chat.hasStory,
           child: chat.avatarWidget,
         ),
-        SizedBox(
-          width: 12,
-        ),
+        SizedBox(width: 12),
         Expanded(
           child: Column(
             children: [
               chatItemTitle(chat),
-              SizedBox(
-                height: 6,
-              ),
+              SizedBox(height: 6),
               chatItemMessage(chat),
             ],
           ),
         ),
-        SizedBox(
-          width: 12,
-        ),
+        SizedBox(width: 12),
         chatItemDetails(chat),
       ],
     ),
@@ -514,11 +506,11 @@ Widget chatItemAvatar({
     child: Stack(
       children: [
         if (hasStory)
-          buildCircle(
+          circle(
             52,
             padding: 2,
             gradient: storyGradient,
-            child: buildCircle(48, color: Colors.white, child: child),
+            child: circle(48, color: Colors.white, child: child),
           )
         else
           SizedBox(width: 52, height: 52, child: child),
@@ -556,7 +548,7 @@ Widget chatItemTitle(Chat chat) {
         child: Text(
           chat.displayName,
           maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
           style: TextStyle(
             fontSize: 15,
             height: 1.2,
@@ -564,17 +556,16 @@ Widget chatItemTitle(Chat chat) {
           ),
         ),
       ),
-      if (chat.chatType != ChatItemType.saved && chat.isMuted)
+      if (chat.chatType != .saved && chat.isMuted)
         Padding(
-          padding: const EdgeInsets.only(left: 6.0),
+          padding: EdgeInsets.only(left: 6),
           child: SizedBox(
             width: 9,
             height: 10,
             child: Image.asset('assets/images/muted.png'),
           ),
         ),
-      if (chat.chatType != ChatItemType.saved &&
-          chat.statusIconAssetPath != null)
+      if (chat.chatType != .saved && chat.statusIconAssetPath != null)
         Padding(
           padding: EdgeInsets.only(left: 4),
           child: SizedBox(
@@ -590,7 +581,7 @@ Widget chatItemTitle(Chat chat) {
 Widget chatItemMessage(Chat chat) {
   return Row(
     children: [
-      if (chat.chatType == ChatItemType.group && chat.previewSenderName != null)
+      if (chat.chatType == .group && chat.previewSenderName != null)
         Text(
           '${chat.previewSenderName}: ',
           style: TextStyle(
@@ -602,12 +593,12 @@ Widget chatItemMessage(Chat chat) {
         ),
       if (chat.filePreviewAssetPath != null)
         Padding(
-          padding: const EdgeInsets.only(right: 6),
+          padding: EdgeInsets.only(right: 6),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
             ),
-            clipBehavior: Clip.antiAlias,
+            clipBehavior: .antiAlias,
             width: 18,
             height: 18,
             child: Image.asset(chat.filePreviewAssetPath!),
@@ -618,7 +609,7 @@ Widget chatItemMessage(Chat chat) {
           chat.lastMessagePreview,
           maxLines: 1,
           // The design ends long messages with "...".
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
           style: TextStyle(
             fontSize: 15,
             height: 1.2,
@@ -642,7 +633,7 @@ Widget chatItemDetails(Chat chat) {
       Row(
         mainAxisSize: .min,
         children: [
-          if (chat.chatType == ChatItemType.bot)
+          if (chat.chatType == .bot)
             Padding(
               padding: EdgeInsets.only(right: unreadCount != null ? 6 : 0),
               child: openButton(),
@@ -720,7 +711,7 @@ Widget chatItemTime(Chat chat) {
 
 // The "Open" button of a bot chat.
 Widget openButton() {
-  return makeTappable(
+  return tappable(
     Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
@@ -735,7 +726,7 @@ Widget openButton() {
   );
 }
 
-Widget buildBottomNavBar() {
+Widget bottomNavBar() {
   return Padding(
     padding: EdgeInsets.only(top: 14, left: 42, bottom: 32, right: 42),
     child: Container(
@@ -747,7 +738,7 @@ Widget buildBottomNavBar() {
         boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 5)],
       ),
       child: Padding(
-        padding: const EdgeInsets.all(4),
+        padding: EdgeInsets.all(4),
         child: Row(
           children: [
             bottomNavBarItem(
@@ -782,7 +773,7 @@ Widget buildBottomNavBar() {
               isSelected: false,
               isProfile: true,
               child: Stack(
-                alignment: Alignment.bottomCenter,
+                alignment: .bottomCenter,
                 children: [
                   CircleAvatar(
                     radius: 12,
