@@ -26,7 +26,6 @@ flutter run -t lib/profile.dart
 - `lib/profile.dart` - the profile screen.
 - `lib/colors.dart` - the colours from the Figma design. Both screens use
   them.
-- `lib/sizes.dart` - the sizes of the Figma frame. Both screens use them.
 
 The bottom navigation bar is in both screen files on purpose. It will move
 to one place when the screens are connected.

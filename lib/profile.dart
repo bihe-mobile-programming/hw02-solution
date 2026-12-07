@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'colors.dart';
-import 'sizes.dart';
 
 void main() {
   runApp(
@@ -22,30 +21,24 @@ class Profile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The Figma width is the maximum; narrower screens use the available width.
-    return Center(
-      child: SizedBox(
-        width: designWidth,
-        child: Scaffold(
-          primary: false,
-          backgroundColor: profileBackground,
-          // The profile background continues behind the transparent AppBar.
-          extendBodyBehindAppBar: true,
-          appBar: profileAppBar(),
-          body: Column(
-            children: [
-              Expanded(
-                child: Column(
-                  children: [
-                    profileHeader(),
-                    profileDetails(),
-                  ],
-                ),
-              ),
-              bottomNavBar(),
-            ],
+    return Scaffold(
+      primary: false,
+      backgroundColor: profileBackground,
+      // The profile background continues behind the transparent AppBar.
+      extendBodyBehindAppBar: true,
+      appBar: profileAppBar(),
+      body: Column(
+        children: [
+          Expanded(
+            child: Column(
+              children: [
+                profileHeader(),
+                profileDetails(),
+              ],
+            ),
           ),
-        ),
+          bottomNavBar(),
+        ],
       ),
     );
   }
@@ -98,7 +91,7 @@ Widget profileHeader() {
     child: Stack(
       children: [
         Container(
-          width: designWidth,
+          width: double.infinity,
           height: profileHeaderHeight,
           color: profileHeaderBlue,
         ),
@@ -107,7 +100,11 @@ Widget profileHeader() {
           left: 0,
           right: 0,
           height: profileHeaderHeight,
-          child: Image.asset('assets/images/profile_background.png'),
+          child: Image.asset(
+            'assets/images/profile_background.png',
+            // Cover the header on screens wider than the picture.
+            fit: .cover,
+          ),
         ),
         Column(
           children: [
@@ -240,7 +237,8 @@ Widget profileDetails() {
   return Padding(
     padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
     child: Container(
-      width: contentWidth,
+      // Fill the width that the padding leaves.
+      width: double.infinity,
       height: 180,
       padding: EdgeInsets.symmetric(horizontal: 19, vertical: 7),
       decoration: BoxDecoration(

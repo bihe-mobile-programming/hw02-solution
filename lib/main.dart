@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import 'colors.dart';
-import 'sizes.dart';
 
 enum ChatItemType { saved, privateChat, bot, group }
 
@@ -33,20 +32,15 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SizedBox(
-        width: designWidth,
-        child: Scaffold(
-          primary: false,
-          backgroundColor: Colors.white,
-          appBar: chatAppBar(title),
-          body: chatBody(),
-          floatingActionButton: Padding(
-            // Scaffold already leaves 16 pixels at the right and bottom.
-            padding: EdgeInsets.only(right: 4, bottom: 60),
-            child: newChatButton(),
-          ),
-        ),
+    return Scaffold(
+      primary: false,
+      backgroundColor: Colors.white,
+      appBar: chatAppBar(title),
+      body: chatBody(),
+      floatingActionButton: Padding(
+        // Scaffold already leaves 16 pixels at the right and bottom.
+        padding: EdgeInsets.only(right: 4, bottom: 60),
+        child: newChatButton(),
       ),
     );
   }
@@ -211,10 +205,8 @@ Widget chatBody() {
 Widget tabBar() {
   return SizedBox(
     height: 52,
-    width: designWidth,
     child: Center(
       child: Container(
-        width: contentWidth,
         height: 36,
         padding: EdgeInsets.all(4),
         decoration: BoxDecoration(
@@ -264,10 +256,10 @@ Widget tabBarItem({
   int? unreadCount,
   required bool isMuted,
 }) {
-  return Flexible(
+  // Expanded gives each of the four tabs the same share of the bar.
+  return Expanded(
     child: tappable(
       Container(
-        width: 95,
         height: 28,
         decoration: isSelected
             ? BoxDecoration(
