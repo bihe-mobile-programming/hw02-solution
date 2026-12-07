@@ -45,7 +45,7 @@ void main() {
 
     expect(find.text('Telegram'), findsOneWidget);
     for (Chat chat in chats) {
-      expect(find.text(chat.name), findsOneWidget);
+      expect(find.text(chat.displayName), findsOneWidget);
     }
     expect(find.text('Open'), findsOneWidget);
   });
