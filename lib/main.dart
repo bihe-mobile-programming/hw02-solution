@@ -20,59 +20,45 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({
     super.key,
     required this.title,
-    this.useFlutterWidgets = true,
   });
 
+  static const telegramBlue = Color(0xFF168BDB);
+  static const telegramButtonBlue = Color(0xFF168DDB);
+  static const mutedText = Color(0xFF82868A);
+  static const surface = Color(0xFFFFFFFF);
+  static const designWidth = 412.0;
+  static const contentWidth = 388.0;
+
   final String title;
-  // Change to false to see the same design with plain containers and rows.
-  final bool useFlutterWidgets;
 
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
-    // 412 is the Figma width. SizedBox also fits screens narrower than 412.
+    // HomePage.designWidth is the Figma frame width.
     return Center(
       child: SizedBox(
-        width: 412,
+        width: HomePage.designWidth,
         child: Scaffold(
           primary: false,
-          backgroundColor: Color(0xFFFFFFFF),
-          appBar: widget.useFlutterWidgets ? chatAppBar(widget.title) : null,
+          backgroundColor: HomePage.surface,
+          appBar: chatAppBar(title),
           body: Stack(
             children: [
               Column(
                 children: [
-                  if (!widget.useFlutterWidgets)
-                    Padding(
-                      padding: EdgeInsets.only(top: 52),
-                      child: chatAppBarRow(context, widget.title),
-                    ),
-                  Expanded(child: chatBody(widget.useFlutterWidgets)),
+                  Expanded(child: chatBody()),
                 ],
               ),
-              if (!widget.useFlutterWidgets)
-                Positioned(
-                  right: 20,
-                  bottom: 102,
-                  child: newChatButton(false),
-                ),
             ],
           ),
-          floatingActionButton: widget.useFlutterWidgets
-              ? Padding(
-                  // Scaffold already leaves 16 pixels at the right and bottom.
-                  padding: EdgeInsets.only(right: 4, bottom: 86),
-                  child: newChatButton(true),
-                )
-              : null,
+          floatingActionButton: Padding(
+            // Scaffold already leaves 16 pixels at the right and bottom.
+            padding: EdgeInsets.only(right: 4, bottom: 86),
+            child: newChatButton(),
+          ),
         ),
       ),
     );
@@ -91,7 +77,7 @@ PreferredSizeWidget? chatAppBar(String title) {
         titleSpacing: 24,
         // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
         actionsPadding: EdgeInsets.only(left: 5),
-        backgroundColor: Color(0xFFFFFFFF),
+        backgroundColor: HomePage.surface,
         leadingWidth: 94,
         leading: storyAvatars(),
         title: SizedBox(
@@ -103,7 +89,7 @@ PreferredSizeWidget? chatAppBar(String title) {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight(400),
-              color: Color(0xFF168BDB),
+              color: HomePage.telegramBlue,
             ),
           ),
         ),
@@ -134,99 +120,45 @@ PreferredSizeWidget? chatAppBar(String title) {
   );
 }
 
-Widget chatAppBarRow(BuildContext context, String title) {
-  return SizedBox(
-    height: 64,
-    child: Row(
-      children: [
-        SizedBox(width: 94, child: storyAvatars(false)),
-        SizedBox(width: 24),
-        Expanded(
-          child: Text(
-            title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontSize: 20,
-              fontWeight: FontWeight(400),
-              color: Color(0xFF168BDB),
-            ),
-          ),
-        ),
-        SizedBox(width: 29),
-        Container(
-          width: 48,
-          height: 48,
-          padding: EdgeInsets.all(14),
-          child: Center(child: Image.asset('assets/images/search.png')),
-        ),
-        Container(
-          width: 48,
-          height: 48,
-          padding: EdgeInsets.symmetric(horizontal: 22, vertical: 15),
-          child: Center(child: Image.asset('assets/images/more.png')),
-        ),
-      ],
-    ),
-  );
-}
-
-Widget newChatButton(bool useFlutterWidgets) {
+Widget newChatButton() {
   Widget icon = Image.asset(
     'assets/images/new_chat.png',
     width: 22,
     height: 22,
   );
 
-  if (useFlutterWidgets) {
-    return SizedBox(
-      width: 46,
-      height: 46,
-      child: FloatingActionButton(
-        tooltip: 'Start a chat',
-        backgroundColor: Color(0xFF168DDB),
-        elevation: 0,
-        shape: CircleBorder(),
-        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        onPressed: () {
-          // Add the code for starting a chat here when that screen is ready.
-        },
-        child: Center(child: icon),
-      ),
-    );
-  }
-
-  return Container(
+  return SizedBox(
     width: 46,
     height: 46,
-    decoration: BoxDecoration(
-      color: Color(0xFF168DDB),
-      shape: .circle,
+    child: FloatingActionButton(
+      tooltip: 'Start a chat',
+      backgroundColor: HomePage.telegramButtonBlue,
+      elevation: 0,
+      shape: CircleBorder(),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      onPressed: () {
+        // Add the code for starting a chat here when that screen is ready.
+      },
+      child: Center(child: icon),
     ),
-    child: Center(child: icon),
   );
 }
 
-// Reuse the same design; only the true version responds to taps.
-Widget makeTappable(bool useFlutterWidgets, Widget child) {
-  if (useFlutterWidgets) {
-    return InkWell(
-      onTap: () {
-        // Add this control's action here.
-      },
-      child: child,
-    );
-  }
-  return child;
+Widget makeTappable(Widget child) {
+  return InkWell(
+    onTap: () {
+      // Add this control's action here.
+    },
+    child: child,
+  );
 }
 
-Widget storyAvatars([bool useFlutterWidgets = true]) {
+Widget storyAvatars() {
   return Center(
     child: SizedBox(
       width: 76,
       height: 32,
       child: makeTappable(
-        useFlutterWidgets,
         Stack(
           children: [
             Stack(
@@ -307,17 +239,17 @@ Widget storyAvatars([bool useFlutterWidgets = true]) {
   );
 }
 
-Widget chatBody(bool useFlutterWidgets) {
+Widget chatBody() {
   return Padding(
-    padding: EdgeInsetsGeometry.symmetric(horizontal: 12),
+    padding: EdgeInsets.symmetric(horizontal: 12),
     child: Column(
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: .start,
       crossAxisAlignment: .center,
       children: [
-        buildTabBar(useFlutterWidgets),
+        buildTabBar(),
         Expanded(
-          child: chatList(useFlutterWidgets),
+          child: chatList(),
         ),
         buildBottomNavBar(),
       ],
@@ -325,13 +257,13 @@ Widget chatBody(bool useFlutterWidgets) {
   );
 }
 
-Widget buildTabBar(bool useFlutterWidgets) {
+Widget buildTabBar() {
   return SizedBox(
     height: 52,
-    width: 412,
+    width: HomePage.designWidth,
     child: Center(
       child: Container(
-        width: 388,
+        width: HomePage.contentWidth,
         height: 36,
         padding: EdgeInsets.all(4),
         decoration: BoxDecoration(
@@ -347,27 +279,23 @@ Widget buildTabBar(bool useFlutterWidgets) {
         child: Row(
           children: [
             buildTabBarItem(
-              useFlutterWidgets: useFlutterWidgets,
               isSelected: true,
               title: 'All Chats',
               isMuted: false,
             ),
             buildTabBarItem(
-              useFlutterWidgets: useFlutterWidgets,
               isSelected: false,
               title: 'Groups',
               isMuted: true,
-              messageCount: 6,
+              unreadCount: 6,
             ),
             buildTabBarItem(
-              useFlutterWidgets: useFlutterWidgets,
               isSelected: false,
               title: 'WORK',
               isMuted: false,
-              messageCount: 2,
+              unreadCount: 2,
             ),
             buildTabBarItem(
-              useFlutterWidgets: useFlutterWidgets,
               isSelected: false,
               title: "Bots",
               isMuted: true,
@@ -380,17 +308,15 @@ Widget buildTabBar(bool useFlutterWidgets) {
 }
 
 Widget buildTabBarItem({
-  required bool useFlutterWidgets,
   required bool isSelected,
   required String title,
-  int? messageCount,
+  int? unreadCount,
   required bool isMuted,
 }) {
-  bool hasMessageCount = messageCount != null;
+  bool hasUnreadCount = unreadCount != null;
 
   return Flexible(
     child: makeTappable(
-      useFlutterWidgets,
       Container(
         width: 95,
         height: 28,
@@ -407,14 +333,16 @@ Widget buildTabBarItem({
               Text(
                 title,
                 style: TextStyle(
-                  color: isSelected ? Color(0xFF168BDB) : Color(0xFF82868A),
+                  color: isSelected
+                      ? HomePage.telegramBlue
+                      : HomePage.mutedText,
                   fontWeight: FontWeight(500),
                 ),
               ),
               SizedBox(
                 width: 4,
               ),
-              if (hasMessageCount)
+              if (hasUnreadCount)
                 // A minimum width instead of a fixed width: one digit still
                 // makes a circle, and "12" or "99+" makes a wider pill.
                 Container(
@@ -424,10 +352,10 @@ Widget buildTabBarItem({
                   padding: EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: isMuted ? Color(0xFF82868A) : Color(0xFF168BDB),
+                    color: isMuted ? HomePage.mutedText : HomePage.telegramBlue,
                   ),
                   child: Text(
-                    '$messageCount',
+                    '$unreadCount',
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight(400),
@@ -462,8 +390,8 @@ Widget buildCircle(
       gradient: isGradient
           ? LinearGradient(
               colors: [firstColor, secondColor],
-              begin: AlignmentGeometry.topCenter,
-              end: AlignmentGeometry.bottomCenter,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             )
           : null,
     ),
@@ -476,15 +404,15 @@ Widget buildCircle(
 // replaces pairs such as hasEmoji + emoji, which could disagree.
 class Chat {
   const Chat({
-    required this.type,
-    required this.name,
-    required this.avatar,
-    required this.lastMessage,
+    required this.chatType,
+    required this.displayName,
+    required this.avatarWidget,
+    required this.lastMessagePreview,
     required this.lastMessageTime,
-    this.lastMessageSender,
-    this.filePreviewPath,
-    this.emoji,
-    this.messageCount,
+    this.previewSenderName,
+    this.filePreviewAssetPath,
+    this.statusIconAssetPath,
+    this.unreadCount,
     this.isMuted = false,
     this.isPinned = false,
     this.isOnline = false,
@@ -492,15 +420,15 @@ class Chat {
     this.hasSeenTick = false,
   });
 
-  final ChatItemType type;
-  final String name;
-  final Widget avatar;
-  final String lastMessage;
+  final ChatItemType chatType;
+  final String displayName;
+  final Widget avatarWidget;
+  final String lastMessagePreview;
   final String lastMessageTime;
-  final String? lastMessageSender;
-  final String? filePreviewPath;
-  final String? emoji;
-  final int? messageCount;
+  final String? previewSenderName;
+  final String? filePreviewAssetPath;
+  final String? statusIconAssetPath;
+  final int? unreadCount;
   final bool isMuted;
   final bool isPinned;
   final bool isOnline;
@@ -510,39 +438,39 @@ class Chat {
 
 final List<Chat> chats = [
   Chat(
-    type: .saved,
-    name: 'Saved Messages',
+    chatType: .saved,
+    displayName: 'Saved Messages',
     lastMessageTime: 'Fri',
-    lastMessage: 'IMG_420.png',
-    filePreviewPath: 'assets/images/file_preview.jpg',
+    lastMessagePreview: 'IMG_420.png',
+    filePreviewAssetPath: 'assets/images/file_preview.jpg',
     isMuted: true,
     isPinned: true,
-    avatar: ClipOval(
+    avatarWidget: ClipOval(
       child: Image.asset('assets/images/Saved.png', fit: BoxFit.cover),
     ),
   ),
   Chat(
-    type: .privateChat,
-    name: 'Cat',
+    chatType: .privateChat,
+    displayName: 'Cat',
     lastMessageTime: '9:41',
-    lastMessage: 'Table for four, 2 PM be there',
+    lastMessagePreview: 'Table for four, 2 PM be there',
     isPinned: true,
-    messageCount: 1,
-    emoji: 'assets/images/premium_status.png',
-    avatar: ClipOval(
+    unreadCount: 1,
+    statusIconAssetPath: 'assets/images/premium_status.png',
+    avatarWidget: ClipOval(
       child: Image.asset('assets/images/Cat.png', fit: BoxFit.cover),
     ),
     isOnline: true,
     hasStory: true,
   ),
   Chat(
-    type: .group,
-    name: 'Digital Nomads',
+    chatType: .group,
+    displayName: 'Digital Nomads',
     lastMessageTime: '9:22',
-    lastMessage: 'We just reached 2,500 members!',
-    lastMessageSender: 'Pepe',
+    lastMessagePreview: 'We just reached 2,500 members!',
+    previewSenderName: 'Pepe',
     isMuted: true,
-    avatar: CircleAvatar(
+    avatarWidget: CircleAvatar(
       radius: 26,
       backgroundColor: Color(0xFF29B535),
       child: Padding(
@@ -552,40 +480,40 @@ final List<Chat> chats = [
     ),
   ),
   Chat(
-    type: .privateChat,
-    name: 'Penguin',
+    chatType: .privateChat,
+    displayName: 'Penguin',
     lastMessageTime: '8:28',
-    lastMessage: 'Check these out!',
-    messageCount: 1,
-    avatar: ClipOval(
+    lastMessagePreview: 'Check these out!',
+    unreadCount: 1,
+    avatarWidget: ClipOval(
       child: Image.asset('assets/images/Penguin.png', fit: BoxFit.cover),
     ),
   ),
   Chat(
-    type: .bot,
-    name: 'Wallet',
+    chatType: .bot,
+    displayName: 'Wallet',
     lastMessageTime: '8:12',
-    lastMessage: 'This is text message asdsdfsd',
-    messageCount: 1,
-    emoji: 'assets/images/blue_check.png',
-    avatar: ClipOval(
+    lastMessagePreview: 'This is text message asdsdfsd',
+    unreadCount: 1,
+    statusIconAssetPath: 'assets/images/blue_check.png',
+    avatarWidget: ClipOval(
       child: Image.asset('assets/images/Bot.png', fit: BoxFit.cover),
     ),
     hasSeenTick: true,
   ),
 ];
 
-Widget chatList(bool useFlutterWidgets) {
+Widget chatList() {
   return Column(
     children: [
       // One row for each chat in the list above.
-      for (Chat chat in chats) chatItem(chat, useFlutterWidgets),
+      for (Chat chat in chats) chatItem(chat),
     ],
   );
 }
 
-Widget chatItem(Chat chat, bool useFlutterWidgets) {
-  bool hasMessageCount = chat.messageCount != null;
+Widget chatItem(Chat chat) {
+  bool hasUnreadCount = chat.unreadCount != null;
 
   return Container(
     padding: EdgeInsets.symmetric(vertical: 10),
@@ -594,7 +522,7 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
         chatItemAvatar(
           isOnline: chat.isOnline,
           hasStory: chat.hasStory,
-          child: chat.avatar,
+          child: chat.avatarWidget,
         ),
         SizedBox(
           width: 12,
@@ -608,7 +536,7 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                   // instead of pushing the icons off the row.
                   Flexible(
                     child: Text(
-                      chat.name,
+                      chat.displayName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -618,7 +546,7 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                       ),
                     ),
                   ),
-                  if (chat.type != ChatItemType.saved && chat.isMuted)
+                  if (chat.chatType != ChatItemType.saved && chat.isMuted)
                     Padding(
                       padding: const EdgeInsets.only(left: 6.0),
                       child: SizedBox(
@@ -627,13 +555,14 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                         child: Image.asset('assets/images/muted.png'),
                       ),
                     ),
-                  if (chat.type != ChatItemType.saved && chat.emoji != null)
+                  if (chat.chatType != ChatItemType.saved &&
+                      chat.statusIconAssetPath != null)
                     Padding(
-                      padding: EdgeInsetsGeometry.only(left: 4),
+                      padding: EdgeInsets.only(left: 4),
                       child: SizedBox(
                         width: 12,
                         height: 12,
-                        child: Image.asset(chat.emoji!),
+                        child: Image.asset(chat.statusIconAssetPath!),
                       ),
                     ),
                 ],
@@ -643,18 +572,18 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
               ),
               Row(
                 children: [
-                  if (chat.type == ChatItemType.group &&
-                      chat.lastMessageSender != null)
+                  if (chat.chatType == ChatItemType.group &&
+                      chat.previewSenderName != null)
                     Text(
-                      '${chat.lastMessageSender}: ',
+                      '${chat.previewSenderName}: ',
                       style: TextStyle(
-                        color: Color(0xFF168BDB),
+                        color: HomePage.telegramBlue,
                         fontSize: 15,
                         height: 1.2,
                         fontWeight: FontWeight(400),
                       ),
                     ),
-                  if (chat.filePreviewPath != null)
+                  if (chat.filePreviewAssetPath != null)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
                       child: Container(
@@ -664,12 +593,12 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                         clipBehavior: Clip.antiAlias,
                         width: 18,
                         height: 18,
-                        child: Image.asset(chat.filePreviewPath!),
+                        child: Image.asset(chat.filePreviewAssetPath!),
                       ),
                     ),
                   Expanded(
                     child: Text(
-                      chat.lastMessage,
+                      chat.lastMessagePreview,
                       maxLines: 1,
                       // The design ends long messages with "...".
                       overflow: TextOverflow.ellipsis,
@@ -677,9 +606,9 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                         fontSize: 15,
                         height: 1.2,
                         fontWeight: FontWeight(400),
-                        color: chat.filePreviewPath != null
-                            ? Color(0xFF168BDB)
-                            : Color(0xFF82868A),
+                        color: chat.filePreviewAssetPath != null
+                            ? HomePage.telegramBlue
+                            : HomePage.mutedText,
                       ),
                     ),
                   ),
@@ -699,7 +628,9 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                 padding: EdgeInsets.symmetric(horizontal: 6),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  color: chat.isMuted ? Color(0xFFE6E7E8) : Color(0xFFD0E8F8),
+                  color: chat.isMuted
+                      ? const Color(0xFFE6E7E8)
+                      : const Color(0xFFD0E8F8),
                 ),
                 child: Row(
                   mainAxisSize: .min,
@@ -731,8 +662,8 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                         fontSize: 11,
                         height: 1.4,
                         color: chat.isMuted
-                            ? Color(0xFF82868A)
-                            : Color(0xFF168BDB),
+                            ? HomePage.mutedText
+                            : HomePage.telegramBlue,
                       ),
                     ),
                   ],
@@ -758,8 +689,8 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                       height: 1.4,
                       // In the design the time is blue next to the read ticks.
                       color: chat.hasSeenTick
-                          ? Color(0xFF168BDB)
-                          : Color(0xFF82868A),
+                          ? HomePage.telegramBlue
+                          : HomePage.mutedText,
                     ),
                   ),
                 ],
@@ -770,14 +701,13 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
             Row(
               mainAxisSize: .min,
               children: [
-                if (chat.type == ChatItemType.bot)
+                if (chat.chatType == ChatItemType.bot)
                   makeTappable(
-                    useFlutterWidgets,
                     Container(
-                      margin: EdgeInsets.only(right: hasMessageCount ? 6 : 0),
+                      margin: EdgeInsets.only(right: hasUnreadCount ? 6 : 0),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(14),
-                        color: Color(0xFF168BDB),
+                        color: HomePage.telegramBlue,
                       ),
                       padding: EdgeInsets.symmetric(
                         vertical: 6,
@@ -793,7 +723,7 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                       ),
                     ),
                   ),
-                if (hasMessageCount)
+                if (hasUnreadCount)
                   // Same idea as the tab bar badge: a circle for one digit,
                   // a pill for more.
                   Container(
@@ -803,10 +733,10 @@ Widget chatItem(Chat chat, bool useFlutterWidgets) {
                     padding: EdgeInsets.symmetric(horizontal: 6),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
-                      color: Color(0xFF168BDB),
+                      color: HomePage.telegramBlue,
                     ),
                     child: Text(
-                      '${chat.messageCount}',
+                      '${chat.unreadCount}',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.1,
@@ -873,7 +803,7 @@ Widget chatItemAvatar({
 
 Widget buildBottomNavBar() {
   return Padding(
-    padding: EdgeInsetsGeometry.symmetric(horizontal: 42, vertical: 32),
+    padding: EdgeInsets.symmetric(horizontal: 42, vertical: 32),
     child: Container(
       width: 328,
       height: 56,
@@ -918,7 +848,7 @@ Widget buildBottomNavBar() {
               isSelected: false,
               isProfile: true,
               child: Stack(
-                alignment: AlignmentGeometry.bottomCenter,
+                alignment: Alignment.bottomCenter,
                 children: [
                   CircleAvatar(
                     radius: 12,
